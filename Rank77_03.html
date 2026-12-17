@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rank77_03</title>
+<style>
+
+html{overscroll-behavior:none;height:100%;}
+body{margin:0;background:#e7e5e0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#1c1c1c;overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+*{box-sizing:border-box;}
+/* 시작 게이트 */
+.gate{position:fixed;inset:0;background:#1a2128;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;}
+.gatebox{background:#fff;border-radius:14px;padding:26px 24px 22px;width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.gatebox h1{margin:0 0 4px;font-size:21px;color:#2f6f69;}
+.gsub{margin:0 0 18px;font-size:15px;color:#777;}
+.glab{display:block;font-size:14px;font-weight:800;color:#888;margin:12px 0 5px;letter-spacing:.3px;}
+.gmini{font-weight:400;color:#aaa;font-size:14px;}
+.gin{width:100%;font-family:inherit;font-size:17px;padding:10px 12px;border:1.5px solid #ccc;border-radius:7px;background:#fafafa;}
+.gin:focus{outline:none;border-color:#3f8a83;background:#fff;}
+.lvpick{display:flex;gap:7px;flex-wrap:wrap;}
+.lvb{flex:1;min-width:88px;font-family:inherit;padding:9px 6px;border:1.5px solid #ccc;background:#fafafa;border-radius:8px;cursor:pointer;text-align:center;}
+.lvb b{display:block;font-size:16px;color:#333;}
+.lvb span{font-size:14px;color:#999;}
+.lvb.on{border-color:#3f8a83;background:#e8f4f2;}
+.lvb.on b{color:#2f6f69;}
+.lvinfo{font-size:15px;color:#666;background:#f3f6f5;border-left:3px solid #3f8a83;padding:8px 10px;border-radius:0 6px 6px 0;margin-top:10px;line-height:1.6;}
+.gstart{width:100%;margin-top:16px;font-family:inherit;font-size:17px;font-weight:800;padding:12px;border:0;border-radius:8px;background:#3f8a83;color:#fff;cursor:pointer;}
+.gstart:hover{background:#357872;}
+.gwarn{font-size:15px;color:#9a6b1e;background:#fdf5e3;border-radius:6px;padding:8px 10px;margin-top:12px;line-height:1.6;}
+.gerr{display:none;font-size:15px;font-weight:700;color:#9c342c;background:#fdecea;border-left:3px solid #e26a62;border-radius:0 6px 6px 0;padding:9px 11px;margin-top:11px;line-height:1.6;}
+.gerr.show{display:block;}
+/* 툴바 */
+.toolbar{position:sticky;top:0;z-index:50;max-width:880px;margin:0 auto;padding:9px 14px;background:#fff;border-bottom:2px solid #3f8a83;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.toolbar button{font-family:inherit;font-size:15px;padding:7px 14px;cursor:pointer;border:1.5px solid #3f8a83;background:#fff;color:#2f6f69;border-radius:6px;font-weight:700;}
+.toolbar button:disabled{opacity:.45;cursor:not-allowed;background:#eee;color:#888;border-color:#bbb;}
+.toolbar button.retry,.bretry{background:#e0a53c;border-color:#e0a53c;color:#fff;}
+.bretry{font-family:inherit;font-size:15px;font-weight:800;padding:7px 14px;border:1.5px solid #e0a53c;border-radius:6px;cursor:pointer;margin-top:8px;}
+.bretry:hover,.toolbar button.retry:hover{background:#c98d26;border-color:#c98d26;}
+.tlv{font-size:15px;font-weight:800;color:#fff;background:#3f8a83;padding:4px 11px;border-radius:5px;}
+.tnm{font-size:14px;color:#666;}
+/* 본문 */
+.ws{max-width:880px;margin:0 auto;background:#fff;padding:22px 20px 60px;min-height:70vh;}
+.doch{font-size:21px;color:#2f6f69;margin:0 0 14px;}
+.lvh{font-size:18px;color:#2f6f69;border-bottom:2px solid #3f8a83;padding-bottom:6px;margin:30px 0 10px;}
+.lvdesc{font-size:15px;color:#666;background:#f3f6f5;border-left:3px solid #3f8a83;padding:9px 12px;border-radius:0 6px 6px 0;margin-bottom:18px;line-height:1.65;}
+.q{border:1px solid #e0ddd6;border-radius:9px;padding:14px 15px;margin-bottom:14px;background:#fffdf9;}
+.qhead{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px;}
+.qno{background:#3f8a83;color:#fff;font-weight:800;font-size:15px;min-width:24px;text-align:center;padding:2px 7px;border-radius:5px;}
+.qko{flex:1;min-width:200px;font-size:17px;font-weight:600;line-height:1.65;}
+.qmeta{font-size:14px;color:#b08a3e;border:1px solid #ddc48a;background:#fdf7e8;padding:1px 7px;border-radius:999px;align-self:center;}
+.qpts{font-size:14px;color:#999;align-self:center;}
+.bank{background:#f4f2ec;border:1px dashed #cfc9bc;border-radius:7px;padding:9px 11px;margin-bottom:10px;font-size:17px;color:#444;line-height:2;}
+.bk{background:#fff;border:1px solid #d8d3c8;border-radius:5px;padding:2px 8px;display:inline-block;}
+.bk-hide{background:#e8e4da;border:1px dashed #b9b2a3;color:#999;border-radius:5px;padding:2px 12px;display:inline-block;font-weight:800;}
+.bk-sep{color:#b5ae9f;margin:0 5px;}
+.kbrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.kb{border:1.5px solid #cfc9bc;border-radius:8px;padding:7px 10px;background:#fff;min-width:60px;display:flex;flex-direction:column;gap:3px;}
+.kb-ko{font-size:17px;font-weight:600;color:#222;}
+.kb-no{align-self:flex-start;background:#3f8a83;color:#fff;font-size:14px;font-weight:800;padding:1px 7px;border-radius:999px;}
+.kb-role{align-self:flex-start;font-size:14px;font-weight:800;color:#2f6f69;background:#e8f4f2;border-radius:3px;padding:1px 6px;}
+.kb-en{font-size:15px;color:#777;font-family:'Georgia',serif;font-style:italic;}
+.kb-en-fix{color:#a8a195;}
+.kb-core{border-color:#3f8a83;background:#f3fbfa;box-shadow:0 1px 0 #3f8a83 inset;}
+.kb-dim{opacity:.42;}
+.kb-fixed{background:#efece6;border-style:dashed;}
+.tagv{font-style:normal;display:inline-block;margin-left:5px;background:#e26a62;color:#fff;font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.5px;vertical-align:1px;}
+.tip{font-size:15px;color:#7a6c4e;background:#fdf9ed;border-radius:5px;padding:6px 9px;margin-bottom:10px;line-height:1.6;}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:17px;line-height:2.2;}
+.arrow{color:#3f8a83;font-weight:800;}
+.fx{color:#333;}
+.bl{flex:1 1 320px;min-width:200px;font-family:inherit;font-size:17px;padding:6px 9px;border:0;border-bottom:2px solid #3f8a83;background:#f7fbfa;}
+.bl:focus{outline:none;background:#eaf5f3;}
+.rv{font-size:17px;color:#1f6b5e;font-weight:700;background:#eaf5f3;border-radius:4px;padding:2px 8px;}
+.gnote{font-size:15px;color:#8a5a2b;background:#fdf3e6;border-radius:5px;padding:6px 9px;margin-top:9px;}
+.fb{display:none;font-size:15px;border-radius:6px;padding:8px 10px;margin-top:10px;line-height:1.7;}
+.fb.show{display:block;}
+.fb.ok{background:#e9f7ef;color:#1d6b43;border-left:3px solid #4cc38a;}
+.fb.partial{background:#fdf6e3;color:#8a6212;border-left:3px solid #e0a53c;}
+.fb.bad{background:#fdecea;color:#9c342c;border-left:3px solid #e26a62;}
+.fb.wait{background:#eef2f5;color:#5a6b78;border-left:3px solid #9fb0bd;}
+.fb b{display:block;margin-bottom:3px;}
+.banner{display:none;position:sticky;top:52px;z-index:40;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:15.5px;line-height:1.7;}
+.banner.show{display:block;}
+.banner.ok{background:#e9f7ef;border:1.5px solid #4cc38a;color:#1d6b43;}
+.banner.bad{background:#fdecea;border:1.5px solid #e26a62;color:#9c342c;}
+.banner.info{background:#eef4f8;border:1.5px solid #8fb4cc;color:#2d5876;}
+.banner b{font-size:17px;}
+.banner>b:first-child{display:block;margin-bottom:3px;}
+.foot{text-align:center;font-size:14px;color:#b5ae9f;margin-top:30px;}
+body.keymode .ws{padding-bottom:30px;}
+/* 빌드업 플레이어 */
+.bu-prog{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.bu-prog span{font-size:14px;font-weight:700;padding:3px 11px;border-radius:999px;background:#eeece6;color:#a49d8f;}
+.bu-prog span.done{background:#e3f1ee;color:#2f6f69;}
+.bu-prog span.cur{background:#3f8a83;color:#fff;}
+.bu-ask{font-size:16.5px;color:#24465f;background:#eef4f8;border-left:4px solid #5b8db3;border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:11px;line-height:1.65;}
+.bu-ask em{font-style:normal;font-weight:800;background:#ffe7ae;color:#6b4a0e;padding:1px 6px;border-radius:4px;}
+.rk{color:#fff;padding:1px 7px;border-radius:4px;}
+.bu-boxes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px;}
+.bb{min-height:48px;border:2px solid #cfc9bc;border-radius:10px;padding:6px 12px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;font-family:inherit;text-align:left;color:#222;}
+.bb:hover{border-color:#5b8db3;}
+.bb:focus-visible{outline:3px solid #5b8db3;outline-offset:1px;}
+.bb .k{font-size:17px;font-weight:600;}
+.bb .e{font-size:14.5px;color:#777;font-family:Georgia,serif;font-style:italic;}
+.bb .r{align-self:flex-start;font-size:13px;font-weight:800;color:#fff;border-radius:4px;padding:0 7px;}
+.bb .lk{font-size:13.5px;color:#8a6212;font-weight:700;}
+.bb .fxl{font-size:12.5px;color:#a8a195;}
+.r-S{background:#3f8a83;} .r-V{background:#d08f22;} .r-O{background:#4f86b8;} .r-C{background:#8e67bd;} .r-M{background:#7d8a93;} .r-CL{background:#c95a52;}
+.bb.in{border-color:#3f8a83;background:#f3fbfa;}
+.bb.new{border-color:#e0a53c;background:#fff6df;}
+.bb.ask{animation:bup 1.4s ease-in-out infinite;}
+.bb.dim{opacity:.5;}
+.bb.fx{background:#efece6;border-style:dashed;cursor:default;}
+.bb.hl{box-shadow:0 0 0 3px #e26a62;}
+.bb.bad{animation:bush .35s;}
+@keyframes bup{50%{box-shadow:0 0 0 5px rgba(224,165,60,.3);}}
+@keyframes bush{25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+@media (prefers-reduced-motion:reduce){.bb.ask,.bb.bad{animation:none;}}
+.bu-lad{font-size:16px;color:#444;background:#faf8f3;border:1px solid #ece7dc;border-radius:8px;padding:7px 12px;margin-bottom:11px;font-family:Georgia,serif;line-height:1.75;}
+.bu-lad b{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#2f6f69;background:#e3f1ee;border-radius:4px;padding:1px 7px;margin-right:8px;}
+.bu-lad .rvd{font-family:'Noto Sans KR',sans-serif;font-style:normal;font-size:12.5px;color:#9c342c;}
+.bu-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.bu-in{flex:1 1 320px;min-width:0;font-family:inherit;font-size:17px;padding:10px 11px;border:2px solid #3f8a83;border-radius:8px;background:#f7fbfa;}
+.bu-in:focus{outline:none;background:#fff;box-shadow:0 0 0 3px rgba(63,138,131,.2);}
+.bu-btn{font-family:inherit;font-size:16px;font-weight:800;padding:9px 18px;min-height:46px;border:0;border-radius:8px;background:#3f8a83;color:#fff;cursor:pointer;}
+.bu-btn:hover{background:#357872;}
+.bu-btn.sub{background:#fff;color:#2f6f69;border:1.5px solid #3f8a83;margin-bottom:11px;}
+.bu-msg{font-size:15.5px;border-radius:8px;padding:9px 12px;margin-top:10px;line-height:1.7;}
+.bu-msg.ok{background:#e9f7ef;color:#1d6b43;border-left:3px solid #4cc38a;}
+.bu-msg.hint{background:#fdf6e3;color:#7a5610;border-left:3px solid #e0a53c;}
+.bu-msg.bad{background:#fdecea;color:#9c342c;border-left:3px solid #e26a62;}
+.bu-msg.info{background:#eef2f5;color:#4a5b68;border-left:3px solid #9fb0bd;}
+.bu-final-show{font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1f6b5e;background:#eaf5f3;border-radius:8px;padding:10px 13px;}
+.bu-fl{font-size:14px;font-weight:700;color:#666;margin-bottom:4px;} .bu-fl small{font-weight:400;color:#999;}
+.bu-final-show.wrong{color:#9c342c;background:#fdf1ef;}
+.bu.locked .bb,.bu.locked .bu-btn{pointer-events:none;}
+.bu-key{font-size:16px;line-height:1.9;font-family:Georgia,serif;}
+.bu-key b{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#fff;background:#3f8a83;border-radius:4px;padding:1px 7px;margin-right:6px;}
+.bk2{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#8a6212;background:#fdf3e0;border-radius:4px;padding:1px 6px;}
+@media print{
+  .toolbar,.gate,.banner,.fb,.bretry{display:none !important;}
+  body{background:#fff;}.ws{max-width:none;padding:0;}
+  .q{break-inside:avoid;}
+}
+@media (max-width:560px){
+  .ws{padding:16px 13px 50px;}
+  .bl{flex-basis:100%;min-width:0;}
+  .qko{font-size:16px;}
+}
+
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><div class="gatebox"><h1>Rank77_03</h1><p class="gsub">Rank77 · 어순 배열 영작 &nbsp;|&nbsp; 총 5문항 · 문항당 5점 · 통과 80%</p><label class="glab">이름</label><input id="gName" class="gin" placeholder="이름을 입력하세요" autocomplete="off"><label class="glab">학년</label><select id="gGrade" class="gin"><option value="">학년 선택</option><option value="초3">초3</option><option value="초4">초4</option><option value="초5">초5</option><option value="초6">초6</option><option value="중1">중1</option><option value="중2">중2</option><option value="중3">중3</option><option value="고1">고1</option><option value="고2">고2</option><option value="고3">고3</option></select><label class="glab">레벨 선택 <span class="gmini">원하는 레벨을 자유롭게 고르세요. 제출 후 다른 레벨에 다시 도전할 수 있습니다.</span></label><div class="lvpick" id="gLv"><button class="lvb on" data-lv="B1"><b>B1</b><span>빌드업 · 안내</span></button><button class="lvb" data-lv="B2"><b>B2</b><span>빌드업 · 자립</span></button><button class="lvb" data-lv="-1"><b>-1레벨</b><span>순서 번호</span></button><button class="lvb" data-lv="0"><b>0레벨</b><span>원본</span></button></div><div class="lvinfo" id="gLvInfo"></div><div class="gerr" id="gErr"></div><button class="gstart" id="gStart">시작하기</button><div class="gwarn">⚠ 푸는 동안 <b>뒤로가기</b>와 <b>화면을 당겨 새로고침</b>이 막혀 있습니다. 입력한 답은 자동으로 임시 저장되므로 실수로 나가도 그대로 복원됩니다.</div></div></div><div class="toolbar" id="bar" style="display:none;"><span class="tlv" id="tLv"></span><span class="tnm" id="tNm"></span><button id="bSubmit" onclick="submitLevel()">✅ 제출하기</button><button id="bRetry" class="retry" onclick="startRetry()" style="display:none;">🔁 오답 재도전</button><button id="bPrint" onclick="window.print()">🖨 인쇄</button><button id="bChange" onclick="backToGate()" style="margin-left:auto;">↔ 레벨 변경</button></div><div class="ws" id="wsRoot"><div class="banner" id="banner"></div><section class="lvsec" data-lv="B1" style="display:none;"><div class="lvdesc">한글 박스에서 주어·동사·목적어를 직접 찾아 뼈대 문장을 쓰고, 수식어가 꾸미는 말을 찾아 한 덩어리씩 끼워 넣으며 문장을 완성합니다. 박스마다 해당 영어 묶음과 「변형」 표시가 보입니다. 틀리면 한 번은 힌트, 두 번째엔 정답을 보여주고 다음 단계로 넘어갑니다.</div><div class="q" data-qid="qvq3157" data-qtype="interp" data-points="5" data-answer="A novel often loses much of its interest when the plot is known beforehand."><div class="qhead"><span class="qno">1</span><span class="qko">줄거리가 미리 알려지면 소설은 종종 그것의 흥미를 많이 잃는다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qvq3157" data-lv="B1"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qk8n2kw" data-qtype="interp" data-points="5" data-answer="Judgments about the flavor of food are influenced by predictions on the basis of its appearance."><div class="qhead"><span class="qno">2</span><span class="qko">음식의 맛에 대한 판단은 그것의 외관에 근거하는 예측에 의해 영향을 받는다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qk8n2kw" data-lv="B1"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q1ez7jn" data-qtype="interp" data-points="5" data-answer="A family where more than one language is spoken might increase the time a baby spends learning languages."><div class="qhead"><span class="qno">3</span><span class="qko">하나보다 더 많은 언어가 말해지는 가정은 아기가 언어를 배우는 데 들이는 시간을 증가시킬지도 모른다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="q1ez7jn" data-lv="B1"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q0gtdxs" data-qtype="interp" data-points="5" data-answer="Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community that might be discarded, otherwise."><div class="qhead"><span class="qno">4</span><span class="qko">‘Goedzak’은 그렇지 않으면 버려질지도 모를 그들 지역 사회의 중고 물품들을 사람들이 재사용할 수 있게 하는 지속 가능한 네덜란드의 방법이다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="q0gtdxs" data-lv="B1"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qu9uifh" data-qtype="interp" data-points="5" data-answer="Each of the hundred billion neurons in our brains is programmed to collaborate with others and, as a result, creates an intricate web of neural connections."><div class="qhead"><span class="qno">5</span><span class="qko">우리 뇌 속에 있는 천억 개의 뉴런 각각은 다른 것들과 협력하도록 짜이고, 그 결과 신경 연결의 복잡한 망을 만들어 낸다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qu9uifh" data-lv="B1"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div></section><section class="lvsec" data-lv="B2" style="display:none;"><div class="lvdesc">B1과 같은 순서로 뼈대 → 살 붙이기를 하지만, 영어 묶음은 위의 제시어 은행에만 있고 어느 박스에 해당하는지는 알려주지 않습니다.</div><div class="q" data-qid="qvq3157" data-qtype="interp" data-points="5" data-answer="A novel often loses much of its interest when the plot is known beforehand."><div class="qhead"><span class="qno">1</span><span class="qko">줄거리가 미리 알려지면 소설은 종종 그것의 흥미를 많이 잃는다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qvq3157" data-lv="B2"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qk8n2kw" data-qtype="interp" data-points="5" data-answer="Judgments about the flavor of food are influenced by predictions on the basis of its appearance."><div class="qhead"><span class="qno">2</span><span class="qko">음식의 맛에 대한 판단은 그것의 외관에 근거하는 예측에 의해 영향을 받는다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qk8n2kw" data-lv="B2"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q1ez7jn" data-qtype="interp" data-points="5" data-answer="A family where more than one language is spoken might increase the time a baby spends learning languages."><div class="qhead"><span class="qno">3</span><span class="qko">하나보다 더 많은 언어가 말해지는 가정은 아기가 언어를 배우는 데 들이는 시간을 증가시킬지도 모른다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="q1ez7jn" data-lv="B2"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q0gtdxs" data-qtype="interp" data-points="5" data-answer="Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community that might be discarded, otherwise."><div class="qhead"><span class="qno">4</span><span class="qko">‘Goedzak’은 그렇지 않으면 버려질지도 모를 그들 지역 사회의 중고 물품들을 사람들이 재사용할 수 있게 하는 지속 가능한 네덜란드의 방법이다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="q0gtdxs" data-lv="B2"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qu9uifh" data-qtype="interp" data-points="5" data-answer="Each of the hundred billion neurons in our brains is programmed to collaborate with others and, as a result, creates an intricate web of neural connections."><div class="qhead"><span class="qno">5</span><span class="qko">우리 뇌 속에 있는 천억 개의 뉴런 각각은 다른 것들과 협력하도록 짜이고, 그 결과 신경 연결의 복잡한 망을 만들어 낸다.</span><span class="qpts">5점</span></div><div class="bu" data-qid="qu9uifh" data-lv="B2"></div><input type="hidden" class="bu-final" data-role="blank" data-bi="0"><div class="fb" data-role="fb"></div></div></section><section class="lvsec" data-lv="-1" style="display:none;"><div class="lvdesc">같은 묶음박스에 영작 순서 번호를 붙입니다. 학생은 번호를 따라 전체 문장을 영작합니다.</div><div class="q" data-qid="qvq3157" data-qtype="interp" data-points="5" data-answer="A novel often loses much of its interest ‖ the plot is known"><div class="qhead"><span class="qno">1</span><span class="qko">줄거리가 미리 알려지면 소설은 종종 그것의 흥미를 많이 잃는다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">know</span><span class="bk-sep">/</span><span class="bk">much of</span><span class="bk-sep">/</span><span class="bk">often lose</span><span class="bk-sep">/</span><span class="bk">a novel</span><span class="bk-sep">/</span><span class="bk">the plot</span><span class="bk-sep">/</span><span class="bk">its interest</span></div><div class="kbrow"><div class="kb"><span class="kb-no">5</span><span class="kb-ko">줄거리가</span></div><div class="kb kb-fixed"><span class="kb-no">7</span><span class="kb-ko">미리</span></div><div class="kb"><span class="kb-no">6</span><span class="kb-ko">알려지</span></div><div class="kb kb-fixed"><span class="kb-no">4</span><span class="kb-ko">면</span></div><div class="kb"><span class="kb-no">1</span><span class="kb-ko">소설은</span></div><div class="kb"><span class="kb-no">3</span><span class="kb-ko">그것의 흥미를 많이</span></div><div class="kb"><span class="kb-no">2</span><span class="kb-ko">종종 … 잃는다.</span></div></div><div class="tip">한글 박스의 <b>번호 순서</b>가 곧 영어 어순입니다. 번호대로 이어서 전체를 영작하세요.</div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">when</span> <input class="bl" type="text" data-role="blank" data-bi="1" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">beforehand.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qk8n2kw" data-qtype="interp" data-points="5" data-answer="Judgments about the flavor of food are influenced by predictions"><div class="qhead"><span class="qno">2</span><span class="qko">음식의 맛에 대한 판단은 그것의 외관에 근거하는 예측에 의해 영향을 받는다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">by</span><span class="bk-sep">/</span><span class="bk">of food</span><span class="bk-sep">/</span><span class="bk">the flavor</span><span class="bk-sep">/</span><span class="bk">judgments</span><span class="bk-sep">/</span><span class="bk">influence</span><span class="bk-sep">/</span><span class="bk">predictions</span><span class="bk-sep">/</span><span class="bk">about</span></div><div class="kbrow"><div class="kb"><span class="kb-no">3</span><span class="kb-ko">음식의</span></div><div class="kb"><span class="kb-no">2</span><span class="kb-ko">맛에 대한</span></div><div class="kb"><span class="kb-no">1</span><span class="kb-ko">판단은</span></div><div class="kb kb-fixed"><span class="kb-no">6</span><span class="kb-ko">그것의 외관에 근거하는</span></div><div class="kb"><span class="kb-no">5</span><span class="kb-ko">예측에 의해</span></div><div class="kb"><span class="kb-no">4</span><span class="kb-ko">영향을 받는다.</span></div></div><div class="tip">한글 박스의 <b>번호 순서</b>가 곧 영어 어순입니다. 번호대로 이어서 전체를 영작하세요.</div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">on the basis of its appearance.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q1ez7jn" data-qtype="interp" data-points="5" data-answer="A family where more than one language is spoken might increase the time"><div class="qhead"><span class="qno">3</span><span class="qko">하나보다 더 많은 언어가 말해지는 가정은 아기가 언어를 배우는 데 들이는 시간을 증가시킬지도 모른다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">more than</span><span class="bk-sep">/</span><span class="bk">speak</span><span class="bk-sep">/</span><span class="bk">where</span><span class="bk-sep">/</span><span class="bk">might</span><span class="bk-sep">/</span><span class="bk">the time</span><span class="bk-sep">/</span><span class="bk">a family</span><span class="bk-sep">/</span><span class="bk">one language</span><span class="bk-sep">/</span><span class="bk">increase</span></div><div class="kbrow"><div class="kb"><span class="kb-no">3</span><span class="kb-ko">하나보다 더 많은 언어가</span></div><div class="kb"><span class="kb-no">2</span><span class="kb-ko">말해지는</span></div><div class="kb"><span class="kb-no">1</span><span class="kb-ko">가정은</span></div><div class="kb kb-fixed"><span class="kb-no">6</span><span class="kb-ko">아기가</span></div><div class="kb kb-fixed"><span class="kb-no">8</span><span class="kb-ko">언어를 배우는 데</span></div><div class="kb kb-fixed"><span class="kb-no">7</span><span class="kb-ko">들이는</span></div><div class="kb"><span class="kb-no">5</span><span class="kb-ko">시간을</span></div><div class="kb"><span class="kb-no">4</span><span class="kb-ko">증가시킬지도 모른다.</span></div></div><div class="tip">한글 박스의 <b>번호 순서</b>가 곧 영어 어순입니다. 번호대로 이어서 전체를 영작하세요.</div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">a baby spends learning languages.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q0gtdxs" data-qtype="interp" data-points="5" data-answer="to reuse second-hand items in their local community that might be discarded"><div class="qhead"><span class="qno">4</span><span class="qko">‘Goedzak’은 그렇지 않으면 버려질지도 모를 그들 지역 사회의 중고 물품들을 사람들이 재사용할 수 있게 하는 지속 가능한 네덜란드의 방법이다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">items</span><span class="bk-sep">/</span><span class="bk">discard</span><span class="bk-sep">/</span><span class="bk">might</span><span class="bk-sep">/</span><span class="bk">in their local community</span><span class="bk-sep">/</span><span class="bk">second-hand</span><span class="bk-sep">/</span><span class="bk">to reuse</span><span class="bk-sep">/</span><span class="bk">that</span></div><div class="kbrow"><div class="kb kb-fixed"><span class="kb-no">1</span><span class="kb-ko">‘Goedzak’은</span></div><div class="kb kb-fixed"><span class="kb-no">11</span><span class="kb-ko">그렇지 않으면</span></div><div class="kb"><span class="kb-no">10</span><span class="kb-ko">버려질지도 모를</span></div><div class="kb"><span class="kb-no">9</span><span class="kb-ko">그들 지역 사회의</span></div><div class="kb"><span class="kb-no">7</span><span class="kb-ko">중고</span></div><div class="kb"><span class="kb-no">8</span><span class="kb-ko">물품들을</span></div><div class="kb kb-fixed"><span class="kb-no">5</span><span class="kb-ko">사람들이</span></div><div class="kb"><span class="kb-no">6</span><span class="kb-ko">재사용할</span></div><div class="kb kb-fixed"><span class="kb-no">4</span><span class="kb-ko">수 있게 하는</span></div><div class="kb kb-fixed"><span class="kb-no">3</span><span class="kb-ko">지속 가능한 네덜란드의 방법</span></div><div class="kb kb-fixed"><span class="kb-no">2</span><span class="kb-ko">이다.</span></div></div><div class="tip">한글 박스의 <b>번호 순서</b>가 곧 영어 어순입니다. 번호대로 이어서 전체를 영작하세요.</div><div class="line"><span class="arrow">&rarr;</span><span class="fx">Goedzak is a sustainable Dutch method of enabling people</span> <input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">, otherwise.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qu9uifh" data-qtype="interp" data-points="5" data-answer="Each of the hundred billion neurons in our brains is programmed ‖ creates an intricate web"><div class="qhead"><span class="qno">5</span><span class="qko">우리 뇌 속에 있는 천억 개의 뉴런 각각은 다른 것들과 협력하도록 짜이고, 그 결과 신경 연결의 복잡한 망을 만들어 낸다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">an intricate web</span><span class="bk-sep">/</span><span class="bk">the hundred billion neurons</span><span class="bk-sep">/</span><span class="bk">create</span><span class="bk-sep">/</span><span class="bk">each of</span><span class="bk-sep">/</span><span class="bk">our brains</span><span class="bk-sep">/</span><span class="bk">in</span><span class="bk-sep">/</span><span class="bk">program</span></div><div class="kbrow"><div class="kb"><span class="kb-no">2</span><span class="kb-ko">우리 뇌 속에 있는</span></div><div class="kb"><span class="kb-no">1</span><span class="kb-ko">천억 개의 뉴런 각각은</span></div><div class="kb kb-fixed"><span class="kb-no">4</span><span class="kb-ko">다른 것들과 협력하도록</span></div><div class="kb"><span class="kb-no">3</span><span class="kb-ko">짜이</span></div><div class="kb kb-fixed"><span class="kb-no">5</span><span class="kb-ko">고,</span></div><div class="kb kb-fixed"><span class="kb-no">6</span><span class="kb-ko">그 결과</span></div><div class="kb kb-fixed"><span class="kb-no">9</span><span class="kb-ko">신경 연결의</span></div><div class="kb"><span class="kb-no">8</span><span class="kb-ko">복잡한 망을</span></div><div class="kb"><span class="kb-no">7</span><span class="kb-ko">만들어 낸다.</span></div></div><div class="tip">한글 박스의 <b>번호 순서</b>가 곧 영어 어순입니다. 번호대로 이어서 전체를 영작하세요.</div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">to collaborate with others and, as a result,</span> <input class="bl" type="text" data-role="blank" data-bi="1" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">of neural connections.</span></div><div class="fb" data-role="fb"></div></div></section><section class="lvsec" data-lv="0" style="display:none;"><div class="lvdesc">문제집에 있는 그대로입니다. 한글 해석문과 흩어진 제시어만 보고 밑줄에 직접 타이핑합니다.</div><div class="q" data-qid="qvq3157" data-qtype="interp" data-points="5" data-answer="A novel often loses much of its interest ‖ the plot is known"><div class="qhead"><span class="qno">1</span><span class="qko">줄거리가 미리 알려지면 소설은 종종 그것의 흥미를 많이 잃는다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">know</span><span class="bk-sep">/</span><span class="bk">much of</span><span class="bk-sep">/</span><span class="bk">often lose</span><span class="bk-sep">/</span><span class="bk">a novel</span><span class="bk-sep">/</span><span class="bk">the plot</span><span class="bk-sep">/</span><span class="bk">its interest</span></div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">when</span> <input class="bl" type="text" data-role="blank" data-bi="1" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">beforehand.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qk8n2kw" data-qtype="interp" data-points="5" data-answer="Judgments about the flavor of food are influenced by predictions"><div class="qhead"><span class="qno">2</span><span class="qko">음식의 맛에 대한 판단은 그것의 외관에 근거하는 예측에 의해 영향을 받는다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">by</span><span class="bk-sep">/</span><span class="bk">of food</span><span class="bk-sep">/</span><span class="bk">the flavor</span><span class="bk-sep">/</span><span class="bk">judgments</span><span class="bk-sep">/</span><span class="bk">influence</span><span class="bk-sep">/</span><span class="bk">predictions</span><span class="bk-sep">/</span><span class="bk">about</span></div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">on the basis of its appearance.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q1ez7jn" data-qtype="interp" data-points="5" data-answer="A family where more than one language is spoken might increase the time"><div class="qhead"><span class="qno">3</span><span class="qko">하나보다 더 많은 언어가 말해지는 가정은 아기가 언어를 배우는 데 들이는 시간을 증가시킬지도 모른다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">more than</span><span class="bk-sep">/</span><span class="bk">speak</span><span class="bk-sep">/</span><span class="bk">where</span><span class="bk-sep">/</span><span class="bk">might</span><span class="bk-sep">/</span><span class="bk">the time</span><span class="bk-sep">/</span><span class="bk">a family</span><span class="bk-sep">/</span><span class="bk">one language</span><span class="bk-sep">/</span><span class="bk">increase</span></div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">a baby spends learning languages.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="q0gtdxs" data-qtype="interp" data-points="5" data-answer="to reuse second-hand items in their local community that might be discarded"><div class="qhead"><span class="qno">4</span><span class="qko">‘Goedzak’은 그렇지 않으면 버려질지도 모를 그들 지역 사회의 중고 물품들을 사람들이 재사용할 수 있게 하는 지속 가능한 네덜란드의 방법이다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">items</span><span class="bk-sep">/</span><span class="bk">discard</span><span class="bk-sep">/</span><span class="bk">might</span><span class="bk-sep">/</span><span class="bk">in their local community</span><span class="bk-sep">/</span><span class="bk">second-hand</span><span class="bk-sep">/</span><span class="bk">to reuse</span><span class="bk-sep">/</span><span class="bk">that</span></div><div class="line"><span class="arrow">&rarr;</span><span class="fx">Goedzak is a sustainable Dutch method of enabling people</span> <input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">, otherwise.</span></div><div class="fb" data-role="fb"></div></div><div class="q" data-qid="qu9uifh" data-qtype="interp" data-points="5" data-answer="Each of the hundred billion neurons in our brains is programmed ‖ creates an intricate web"><div class="qhead"><span class="qno">5</span><span class="qko">우리 뇌 속에 있는 천억 개의 뉴런 각각은 다른 것들과 협력하도록 짜이고, 그 결과 신경 연결의 복잡한 망을 만들어 낸다.</span><span class="qpts">5점</span></div><div class="bank"><span class="bk">an intricate web</span><span class="bk-sep">/</span><span class="bk">the hundred billion neurons</span><span class="bk-sep">/</span><span class="bk">create</span><span class="bk-sep">/</span><span class="bk">each of</span><span class="bk-sep">/</span><span class="bk">our brains</span><span class="bk-sep">/</span><span class="bk">in</span><span class="bk-sep">/</span><span class="bk">program</span></div><div class="line"><span class="arrow">&rarr;</span><input class="bl" type="text" data-role="blank" data-bi="0" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">to collaborate with others and, as a result,</span> <input class="bl" type="text" data-role="blank" data-bi="1" placeholder="영작하세요" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="fx">of neural connections.</span></div><div class="fb" data-role="fb"></div></div></section><div class="foot">Scan_N_gen_levels · Rank77</div></div>
+<script>window.WS_CONFIG={"testName":"Rank77_03","grade":"","threshold":80,"endpoint":"https://script.google.com/macros/s/AKfycbxHb25T0B2rBRvTMo4kF2hDHy0WlQSYOpLTDi2yUYoU7QPv3VotIjcKdGus6IDQckxs8w/exec","points":5,"levels":["B1","B2","-1","0"],"card":"Rank77"};window.RANK77=[{"id":"qvq3157","no":1,"korean":"줄거리가 미리 알려지면 소설은 종종 그것의 흥미를 많이 잃는다.","chunks":["know","much of","often lose","a novel","the plot","its interest"],"segments":[{"t":"blank"},{"t":"fixed","text":"when"},{"t":"blank"},{"t":"fixed","text":"beforehand."}],"rank":"","source":"","blanks":["A novel often loses much of its interest","the plot is known"],"full":"A novel often loses much of its interest when the plot is known beforehand.","map":[{"ko":"줄거리가","en":["the plot"],"surface":"the plot","order":5,"role":"SUB","inflect":false,"fixed":false},{"ko":"미리","en":[],"surface":"beforehand","order":7,"role":"M","inflect":false,"fixed":true},{"ko":"알려지","en":["know"],"surface":"is known","order":6,"role":"SUB","inflect":true,"fixed":false},{"ko":"면","en":[],"surface":"when","order":4,"role":"SUB","inflect":false,"fixed":true},{"ko":"소설은","en":["a novel"],"surface":"A novel","order":1,"role":"S","inflect":false,"fixed":false},{"ko":"그것의 흥미를 많이","en":["much of","its interest"],"surface":"much of its interest","order":3,"role":"O","inflect":false,"fixed":false},{"ko":"종종 … 잃는다.","en":["often lose"],"surface":"often loses","order":2,"role":"V","inflect":true,"fixed":false}],"skeleton":{"text":"A novel often loses much of its interest when beforehand.","alts":[]},"grammar":"단수 주어 a novel에 맞춘 3인칭 단수 동사 loses, 그리고 줄거리가 '알려지는' 것이므로 수동태 is known","hideOrder":[3,4,5,1,0,2],"hide1":[3,4],"hide2":[3,4,5],"nodes":[{"id":"n1","ko":"줄거리가","en":["the plot"],"surface":"the plot","role":"S","clause":"c1","inflect":false,"fixed":false},{"id":"n2","ko":"미리","en":[],"surface":"beforehand","role":"M","clause":"c1","inflect":false,"fixed":true},{"id":"n3","ko":"알려지","en":["know"],"surface":"is known","role":"V","clause":"c1","inflect":true,"fixed":false},{"id":"n4","ko":"면","en":[],"surface":"when","role":"CL","clause":"c1","inflect":false,"fixed":true},{"id":"n5","ko":"소설은","en":["a novel"],"surface":"A novel","role":"S","clause":"main","inflect":false,"fixed":false},{"id":"n6","ko":"그것의 흥미를 많이","en":["much of","its interest"],"surface":"much of its interest","role":"O","clause":"main","inflect":false,"fixed":false},{"id":"n7","ko":"종종 … 잃는다.","en":["often lose"],"surface":"often loses","role":"V","clause":"main","inflect":true,"fixed":false}],"clauses":[{"id":"c1","type":"ADV"}],"steps":[{"k":0,"type":"core","add":["n5","n6","n7"],"asks":[{"node":"n5","target":null,"clause":null,"role":"S"},{"node":"n6","target":null,"clause":null,"role":"O"},{"node":"n7","target":null,"clause":null,"role":"V"}],"text":"A novel often loses much of its interest when beforehand.","alts":[]},{"k":1,"type":"expand","add":["n1","n3"],"asks":[{"node":"n3","target":"n7","clause":"c1","role":null}],"text":"A novel often loses much of its interest when the plot is known beforehand.","alts":[]}]},{"id":"qk8n2kw","no":2,"korean":"음식의 맛에 대한 판단은 그것의 외관에 근거하는 예측에 의해 영향을 받는다.","chunks":["by","of food","the flavor","judgments","influence","predictions","about"],"segments":[{"t":"blank"},{"t":"fixed","text":"on the basis of its appearance."}],"rank":"","source":"","blanks":["Judgments about the flavor of food are influenced by predictions"],"full":"Judgments about the flavor of food are influenced by predictions on the basis of its appearance.","map":[{"ko":"음식의","en":["of food"],"surface":"of food","order":3,"role":"M","inflect":false,"fixed":false},{"ko":"맛에 대한","en":["about","the flavor"],"surface":"about the flavor","order":2,"role":"M","inflect":false,"fixed":false},{"ko":"판단은","en":["judgments"],"surface":"Judgments","order":1,"role":"S","inflect":false,"fixed":false},{"ko":"그것의 외관에 근거하는","en":[],"surface":"on the basis of its appearance","order":6,"role":"M","inflect":false,"fixed":true},{"ko":"예측에 의해","en":["by","predictions"],"surface":"by predictions","order":5,"role":"M","inflect":false,"fixed":false},{"ko":"영향을 받는다.","en":["influence"],"surface":"are influenced","order":4,"role":"V","inflect":true,"fixed":false}],"skeleton":{"text":"Judgments are influenced on the basis of its appearance.","alts":[]},"grammar":"복수 주어 judgments에 수일치하는 are, 판단이 '영향을 받는' 것이므로 수동태 are influenced by","hideOrder":[0,1,6,2,3,5,4],"hide1":[0,1],"hide2":[0,1,2,6],"nodes":[{"id":"n1","ko":"음식의","en":["of food"],"surface":"of food","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n2","ko":"맛에 대한","en":["about","the flavor"],"surface":"about the flavor","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n3","ko":"판단은","en":["judgments"],"surface":"Judgments","role":"S","clause":"main","inflect":false,"fixed":false},{"id":"n4","ko":"그것의 외관에 근거하는","en":[],"surface":"on the basis of its appearance","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n5","ko":"예측에 의해","en":["by","predictions"],"surface":"by predictions","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n6","ko":"영향을 받는다.","en":["influence"],"surface":"are influenced","role":"V","clause":"main","inflect":true,"fixed":false}],"clauses":[],"steps":[{"k":0,"type":"core","add":["n3","n6"],"asks":[{"node":"n3","target":null,"clause":null,"role":"S"},{"node":"n6","target":null,"clause":null,"role":"V"}],"text":"Judgments are influenced on the basis of its appearance.","alts":[]},{"k":1,"type":"expand","add":["n2"],"asks":[{"node":"n2","target":"n3","clause":null,"role":null}],"text":"Judgments about the flavor are influenced on the basis of its appearance.","alts":[]},{"k":2,"type":"expand","add":["n1"],"asks":[{"node":"n1","target":"n2","clause":null,"role":null}],"text":"Judgments about the flavor of food are influenced on the basis of its appearance.","alts":[]},{"k":3,"type":"expand","add":["n5"],"asks":[{"node":"n5","target":"n6","clause":null,"role":null}],"text":"Judgments about the flavor of food are influenced by predictions on the basis of its appearance.","alts":[]}]},{"id":"q1ez7jn","no":3,"korean":"하나보다 더 많은 언어가 말해지는 가정은 아기가 언어를 배우는 데 들이는 시간을 증가시킬지도 모른다.","chunks":["more than","speak","where","might","the time","a family","one language","increase"],"segments":[{"t":"blank"},{"t":"fixed","text":"a baby spends learning languages."}],"rank":"","source":"","blanks":["A family where more than one language is spoken might increase the time"],"full":"A family where more than one language is spoken might increase the time a baby spends learning languages.","map":[{"ko":"하나보다 더 많은 언어가","en":["more than","one language"],"surface":"more than one language","order":3,"role":"SUB","inflect":false,"fixed":false},{"ko":"말해지는","en":["where","speak"],"surface":"where is spoken","order":2,"role":"SUB","inflect":true,"fixed":false},{"ko":"가정은","en":["a family"],"surface":"A family","order":1,"role":"S","inflect":false,"fixed":false},{"ko":"아기가","en":[],"surface":"a baby","order":6,"role":"SUB","inflect":false,"fixed":true},{"ko":"언어를 배우는 데","en":[],"surface":"learning languages","order":8,"role":"M","inflect":false,"fixed":true},{"ko":"들이는","en":[],"surface":"spends","order":7,"role":"SUB","inflect":false,"fixed":true},{"ko":"시간을","en":["the time"],"surface":"the time","order":5,"role":"O","inflect":false,"fixed":false},{"ko":"증가시킬지도 모른다.","en":["might","increase"],"surface":"might increase","order":4,"role":"V","inflect":false,"fixed":false}],"skeleton":{"text":"A family might increase the time a baby spends learning languages.","alts":[]},"grammar":"관계부사 where절 안에서 'more than one + 단수명사'는 단수 취급하므로 is spoken(수동태), 주어 a family의 동사는 조동사 might + 원형 increase","hideOrder":[5,4,0,6,3,2,7,1],"hide1":[4,5],"hide2":[0,4,5,6],"nodes":[{"id":"n1","ko":"하나보다 더 많은 언어가","en":["more than","one language"],"surface":"more than one language","role":"S","clause":"c1","inflect":false,"fixed":false},{"id":"n2","ko":"말해지는","en":["where","speak"],"surface":"where … is spoken","role":"V","clause":"c1","inflect":true,"fixed":false},{"id":"n3","ko":"가정은","en":["a family"],"surface":"A family","role":"S","clause":"main","inflect":false,"fixed":false},{"id":"n4","ko":"아기가","en":[],"surface":"a baby","role":"S","clause":"c2","inflect":false,"fixed":true},{"id":"n5","ko":"언어를 배우는 데","en":[],"surface":"learning languages","role":"M","clause":"c2","inflect":false,"fixed":true},{"id":"n6","ko":"들이는","en":[],"surface":"spends","role":"V","clause":"c2","inflect":false,"fixed":true},{"id":"n7","ko":"시간을","en":["the time"],"surface":"the time","role":"O","clause":"main","inflect":false,"fixed":false},{"id":"n8","ko":"증가시킬지도 모른다.","en":["might","increase"],"surface":"might increase","role":"V","clause":"main","inflect":false,"fixed":false}],"clauses":[{"id":"c1","type":"REL"},{"id":"c2","type":"REL"}],"steps":[{"k":0,"type":"core","add":["n3","n7","n8"],"asks":[{"node":"n3","target":null,"clause":null,"role":"S"},{"node":"n7","target":null,"clause":null,"role":"O"},{"node":"n8","target":null,"clause":null,"role":"V"}],"text":"A family might increase the time a baby spends learning languages.","alts":[]},{"k":1,"type":"expand","add":["n1","n2"],"asks":[{"node":"n2","target":"n3","clause":"c1","role":null}],"text":"A family where more than one language is spoken might increase the time a baby spends learning languages.","alts":[]}]},{"id":"q0gtdxs","no":4,"korean":"‘Goedzak’은 그렇지 않으면 버려질지도 모를 그들 지역 사회의 중고 물품들을 사람들이 재사용할 수 있게 하는 지속 가능한 네덜란드의 방법이다.","chunks":["items","discard","might","in their local community","second-hand","to reuse","that"],"segments":[{"t":"fixed","text":"Goedzak is a sustainable Dutch method of enabling people"},{"t":"blank"},{"t":"fixed","text":", otherwise."}],"rank":"","source":"","blanks":["to reuse second-hand items in their local community that might be discarded"],"full":"Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community that might be discarded, otherwise.","map":[{"ko":"‘Goedzak’은","en":[],"surface":"Goedzak","order":1,"role":"S","inflect":false,"fixed":true},{"ko":"그렇지 않으면","en":[],"surface":"otherwise","order":11,"role":"M","inflect":false,"fixed":true},{"ko":"버려질지도 모를","en":["that","might","discard"],"surface":"that might be discarded","order":10,"role":"SUB","inflect":true,"fixed":false},{"ko":"그들 지역 사회의","en":["in their local community"],"surface":"in their local community","order":9,"role":"M","inflect":false,"fixed":false},{"ko":"중고","en":["second-hand"],"surface":"second-hand","order":7,"role":"M","inflect":false,"fixed":false},{"ko":"물품들을","en":["items"],"surface":"items","order":8,"role":"M","inflect":false,"fixed":false},{"ko":"사람들이","en":[],"surface":"people","order":5,"role":"M","inflect":false,"fixed":true},{"ko":"재사용할","en":["to reuse"],"surface":"to reuse","order":6,"role":"M","inflect":false,"fixed":false},{"ko":"수 있게 하는","en":[],"surface":"of enabling","order":4,"role":"M","inflect":false,"fixed":true},{"ko":"지속 가능한 네덜란드의 방법","en":[],"surface":"a sustainable Dutch method","order":3,"role":"C","inflect":false,"fixed":true},{"ko":"이다.","en":[],"surface":"is","order":2,"role":"V","inflect":false,"fixed":true}],"skeleton":{"text":"Goedzak is a sustainable Dutch method of enabling people, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people otherwise."]},"grammar":"enable + 목적어 + to부정사 구문, 선행사 items를 수식하는 주격 관계대명사 that절에서 물품이 '버려지는' 것이므로 수동태 might be discarded","hideOrder":[3,0,4,5,2,6,1],"hide1":[0,3],"hide2":[0,3,4,5],"nodes":[{"id":"n1","ko":"‘Goedzak’은","en":[],"surface":"Goedzak","role":"S","clause":"main","inflect":false,"fixed":true},{"id":"n2","ko":"그렇지 않으면","en":[],"surface":"otherwise","role":"M","clause":"c1","inflect":false,"fixed":true},{"id":"n3","ko":"버려질지도 모를","en":["that","might","discard"],"surface":"that might be discarded","role":"V","clause":"c1","inflect":true,"fixed":false},{"id":"n4","ko":"그들 지역 사회의","en":["in their local community"],"surface":"in their local community","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n5","ko":"중고","en":["second-hand"],"surface":"second-hand","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n6","ko":"물품들을","en":["items"],"surface":"items","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n7","ko":"사람들이","en":[],"surface":"people","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n8","ko":"재사용할","en":["to reuse"],"surface":"to reuse","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n9","ko":"수 있게 하는","en":[],"surface":"of enabling","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n10","ko":"지속 가능한 네덜란드의 방법","en":[],"surface":"a sustainable Dutch method","role":"C","clause":"main","inflect":false,"fixed":true},{"id":"n11","ko":"이다.","en":[],"surface":"is","role":"V","clause":"main","inflect":false,"fixed":true}],"clauses":[{"id":"c1","type":"REL"}],"steps":[{"k":0,"type":"core","add":[],"asks":[],"text":"Goedzak is a sustainable Dutch method of enabling people, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people otherwise."]},{"k":1,"type":"expand","add":["n8"],"asks":[{"node":"n8","target":"n9","clause":null,"role":null}],"text":"Goedzak is a sustainable Dutch method of enabling people to reuse, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people to reuse otherwise."]},{"k":2,"type":"expand","add":["n6"],"asks":[{"node":"n6","target":"n8","clause":null,"role":null}],"text":"Goedzak is a sustainable Dutch method of enabling people to reuse items, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people to reuse items otherwise."]},{"k":3,"type":"expand","add":["n5","n4"],"asks":[{"node":"n5","target":"n6","clause":null,"role":null},{"node":"n4","target":"n6","clause":null,"role":null}],"text":"Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community otherwise."]},{"k":4,"type":"expand","add":["n3"],"asks":[{"node":"n3","target":"n6","clause":"c1","role":null}],"text":"Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community that might be discarded, otherwise.","alts":["Goedzak is a sustainable Dutch method of enabling people to reuse second-hand items in their local community that might be discarded otherwise."]}]},{"id":"qu9uifh","no":5,"korean":"우리 뇌 속에 있는 천억 개의 뉴런 각각은 다른 것들과 협력하도록 짜이고, 그 결과 신경 연결의 복잡한 망을 만들어 낸다.","chunks":["an intricate web","the hundred billion neurons","create","each of","our brains","in","program"],"segments":[{"t":"blank"},{"t":"fixed","text":"to collaborate with others and, as a result,"},{"t":"blank"},{"t":"fixed","text":"of neural connections."}],"rank":"","source":"","blanks":["Each of the hundred billion neurons in our brains is programmed","creates an intricate web"],"full":"Each of the hundred billion neurons in our brains is programmed to collaborate with others and, as a result, creates an intricate web of neural connections.","map":[{"ko":"우리 뇌 속에 있는","en":["in","our brains"],"surface":"in our brains","order":2,"role":"M","inflect":false,"fixed":false},{"ko":"천억 개의 뉴런 각각은","en":["each of","the hundred billion neurons"],"surface":"Each of the hundred billion neurons","order":1,"role":"S","inflect":false,"fixed":false},{"ko":"다른 것들과 협력하도록","en":[],"surface":"to collaborate with others","order":4,"role":"M","inflect":false,"fixed":true},{"ko":"짜이","en":["program"],"surface":"is programmed","order":3,"role":"V","inflect":true,"fixed":false},{"ko":"고,","en":[],"surface":"and","order":5,"role":"M","inflect":false,"fixed":true},{"ko":"그 결과","en":[],"surface":"as a result","order":6,"role":"M","inflect":false,"fixed":true},{"ko":"신경 연결의","en":[],"surface":"of neural connections","order":9,"role":"M","inflect":false,"fixed":true},{"ko":"복잡한 망을","en":["an intricate web"],"surface":"an intricate web","order":8,"role":"O","inflect":false,"fixed":false},{"ko":"만들어 낸다.","en":["create"],"surface":"creates","order":7,"role":"V","inflect":true,"fixed":false}],"skeleton":{"text":"Each of the hundred billion neurons is programmed to collaborate with others and, as a result, creates an intricate web of neural connections.","alts":["Each of the hundred billion neurons is programmed to collaborate with others and as a result creates an intricate web of neural connections."]},"grammar":"'each of + 복수명사'는 단수 취급하므로 is programmed(수동태)와 병렬 동사 creates 모두 단수형","hideOrder":[5,4,0,3,2,1,6],"hide1":[4,5],"hide2":[0,3,4,5],"nodes":[{"id":"n1","ko":"우리 뇌 속에 있는","en":["in","our brains"],"surface":"in our brains","role":"M","clause":"main","inflect":false,"fixed":false},{"id":"n2","ko":"천억 개의 뉴런 각각은","en":["each of","the hundred billion neurons"],"surface":"Each of the hundred billion neurons","role":"S","clause":"main","inflect":false,"fixed":false},{"id":"n3","ko":"다른 것들과 협력하도록","en":[],"surface":"to collaborate with others","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n4","ko":"짜이","en":["program"],"surface":"is programmed","role":"V","clause":"main","inflect":true,"fixed":false},{"id":"n5","ko":"고,","en":[],"surface":"and","role":"CL","clause":"main","inflect":false,"fixed":true},{"id":"n6","ko":"그 결과","en":[],"surface":"as a result","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n7","ko":"신경 연결의","en":[],"surface":"of neural connections","role":"M","clause":"main","inflect":false,"fixed":true},{"id":"n8","ko":"복잡한 망을","en":["an intricate web"],"surface":"an intricate web","role":"O","clause":"main","inflect":false,"fixed":false},{"id":"n9","ko":"만들어 낸다.","en":["create"],"surface":"creates","role":"V","clause":"main","inflect":true,"fixed":false}],"clauses":[],"steps":[{"k":0,"type":"core","add":["n2","n4","n8","n9"],"asks":[{"node":"n2","target":null,"clause":null,"role":"S"},{"node":"n4","target":null,"clause":null,"role":"V"},{"node":"n8","target":null,"clause":null,"role":"O"},{"node":"n9","target":null,"clause":null,"role":"V"}],"text":"Each of the hundred billion neurons is programmed to collaborate with others and, as a result, creates an intricate web of neural connections.","alts":["Each of the hundred billion neurons is programmed to collaborate with others and as a result creates an intricate web of neural connections."]},{"k":1,"type":"expand","add":["n1"],"asks":[{"node":"n1","target":"n2","clause":null,"role":null}],"text":"Each of the hundred billion neurons in our brains is programmed to collaborate with others and, as a result, creates an intricate web of neural connections.","alts":["Each of the hundred billion neurons in our brains is programmed to collaborate with others and as a result creates an intricate web of neural connections."]}]}];</script>
+<script>window.R77_IRREG={"be":["am","is","are","was","were","been","being"],"have":["has","had","having"],"do":["does","did","done","doing"],"go":["goes","went","gone","going"],"make":["makes","made","making"],"take":["takes","took","taken","taking"],"get":["gets","got","gotten","getting"],"give":["gives","gave","given","giving"],"come":["comes","came","coming"],"see":["sees","saw","seen","seeing"],"say":["says","said","saying"],"find":["finds","found","finding"],"lead":["leads","led","leading"],"lose":["loses","lost","losing"],"keep":["keeps","kept","keeping"],"bring":["brings","brought","bringing"],"think":["thinks","thought","thinking"],"buy":["buys","bought","buying"],"build":["builds","built","building"],"hold":["holds","held","holding"],"grow":["grows","grew","grown","growing"],"know":["knows","knew","known","knowing"],"write":["writes","wrote","written","writing"],"rise":["rises","rose","risen","rising"],"fall":["falls","fell","fallen","falling"],"begin":["begins","began","begun","beginning"],"become":["becomes","became","becoming"],"teach":["teaches","taught","teaching"],"catch":["catches","caught","catching"],"feel":["feels","felt","feeling"],"leave":["leaves","left","leaving"],"mean":["means","meant","meaning"],"send":["sends","sent","sending"],"spend":["spends","spent","spending"],"stand":["stands","stood","standing"],"understand":["understands","understood","understanding"],"wear":["wears","wore","worn","wearing"],"win":["wins","won","winning"],"speak":["speaks","spoke","spoken","speaking"],"choose":["chooses","chose","chosen","choosing"],"drive":["drives","drove","driven","driving"],"eat":["eats","ate","eaten","eating"],"fly":["flies","flew","flown","flying"],"hear":["hears","heard","hearing"],"hide":["hides","hid","hidden","hiding"],"run":["runs","ran","running"],"sell":["sells","sold","selling"],"sit":["sits","sat","sitting"],"sleep":["sleeps","slept","sleeping"],"tell":["tells","told","telling"],"throw":["throws","threw","thrown","throwing"],"pay":["pays","paid","paying"],"draw":["draws","drew","drawn","drawing"],"deal":["deals","dealt","dealing"],"seek":["seeks","sought","seeking"],"bear":["bears","bore","borne","bearing"],"break":["breaks","broke","broken","breaking"],"cut":["cuts","cutting"],"put":["puts","putting"],"set":["sets","setting"],"let":["lets","letting"],"read":["reads","reading"],"hurt":["hurts","hurting"],"cost":["costs","costing"]};</script>
+<script>(function STU_BUILD(){
+  var DATA=window.RANK77||[],CFG=window.WS_CONFIG||{},IR=window.R77_IRREG||{};
+  var IRB={};Object.keys(IR).forEach(function(k){IR[k].forEach(function(v){(IRB[v]=IRB[v]||[]).push(k);});});
+  var ROLE={S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식어',CL:'연결어'};
+  var PICK_HINT={
+    S:'문장의 주인공을 찾으세요. 보통 ‘~은/는/이/가’가 붙어 있어요.',
+    V:'주인공이 무엇을 하는지·어떤 상태인지 말하는 부분이에요. 보통 문장 끝 ‘~다’ 쪽에 있어요.',
+    O:'동작을 받는 대상이에요. 보통 ‘~을/를’이 붙어 있어요.',
+    C:'주어나 목적어가 무엇인지·어떤지 설명해서 문장을 완성해 주는 말이에요.'};
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function byId(id){for(var i=0;i<DATA.length;i++)if(DATA[i].id===id)return DATA[i];return null;}
+  function toks(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+  function key(t){return String(t||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,'');}
+  function keys(s){return toks(s).map(key).filter(Boolean);}
+  function lemmas(w){
+    var o=[w];
+    if(IRB[w])o=o.concat(IRB[w]);
+    var m;
+    if((m=w.match(/^(.+)ies$/))||(m=w.match(/^(.+)ied$/)))o.push(m[1]+'y');
+    if((m=w.match(/^(.+?)([a-z])\2(ed|ing)$/)))o.push(m[1]+m[2]);
+    if((m=w.match(/^(.+)(es|s|ed|d|ing)$/))){o.push(m[1]);o.push(m[1]+'e');}
+    return o;
+  }
+  function sameLemma(a,b){if(a===b)return false;var A=lemmas(a),B=lemmas(b);return A.some(function(x){return x.length>1&&B.indexOf(x)>=0;});}
+  function edit(a,b){
+    var m=a.length,n=b.length,d=[];for(var i=0;i<=m;i++){d.push([i]);}for(var j=1;j<=n;j++)d[0][j]=j;
+    for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    return d[m][n];
+  }
+  function lcsMatch(A,B){
+    var n=A.length,m=B.length,L=[];for(var i=0;i<=n;i++)L.push(new Array(m+1).fill(0));
+    for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+    var ma=A.map(function(){return false;}),mb=B.map(function(){return false;}),x=0,y=0;
+    while(x<n&&y<m){if(A[x]===B[y]){ma[x]=mb[y]=true;x++;y++;}else if(L[x+1][y]>=L[x][y+1])x++;else y++;}
+    return {len:L[0][0],ma:ma,mb:mb};
+  }
+  function nodeOf(d,id){var a=d.nodes||[];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+  /* 인쇄된 부분(fixed)은 써도 되고 빼도 된다 — 인쇄 부분을 뺀 모든 조합을 정답 후보로 */
+  function fixedVariants(d,text){
+    var base=keys(text),fx=[];
+    (d.nodes||[]).forEach(function(n){if(n.fixed){var f=keys(n.surface);if(f.length)fx.push(f);}});
+    fx=fx.slice(0,4);
+    var out=[];
+    for(var mask=1;mask<(1<<fx.length);mask++){
+      var t=base.slice();
+      for(var b=0;b<fx.length;b++){
+        if(!(mask&(1<<b)))continue;
+        var f=fx[b];
+        for(var st=0;st+f.length<=t.length;st++){
+          var ok=true;for(var k=0;k<f.length;k++)if(t[st+k]!==f[k]){ok=false;break;}
+          if(ok){t.splice(st,f.length);break;}
+        }
+      }
+      out.push(t);
+    }
+    return out;
+  }
+  /* ---------- 단계 즉시 채점 ---------- */
+  function grade(d,k,v){
+    var st=d.steps[k];
+    var vk=keys(v);
+    if(!vk.length)return {ok:false,empty:true,msg:'문장을 입력하세요.'};
+    var cands=[keys(st.text)].concat(fixedVariants(d,st.text)).concat((st.alts||[]).map(keys));
+    for(var i=0;i<cands.length;i++)if(cands[i].join(' ')===vk.join(' '))return {ok:true};
+    /* 가장 가까운 정답과 비교해 오류를 진단 */
+    var best=cands[0],bm=null,bs=-1;
+    cands.forEach(function(c){var r=lcsMatch(c,vk);var sc=r.len*2-c.length;if(sc>bs){bs=sc;best=c;bm=r;}});
+    var miss=[],extra=[];
+    best.forEach(function(t,i){if(!bm.ma[i])miss.push(t);});
+    vk.forEach(function(t,i){if(!bm.mb[i])extra.push(t);});
+    /* 같은 단어가 빠진 쪽·더해진 쪽에 다 있으면 = 자리만 옮겨진 말 */
+    var moved=[];
+    miss=miss.filter(function(m){var j=extra.indexOf(m);if(j>=0){extra.splice(j,1);moved.push(m);return false;}return true;});
+    var infl=[],spell=[];
+    miss=miss.filter(function(m){
+      for(var j=0;j<extra.length;j++){
+        if(sameLemma(m,extra[j])){infl.push([extra[j],m]);extra.splice(j,1);return false;}
+      }
+      for(j=0;j<extra.length;j++){
+        if(m.length>=4&&edit(m,extra[j])<=(m.length>=7?2:1)){spell.push([extra[j],m]);extra.splice(j,1);return false;}
+      }
+      return true;
+    });
+    /* 철자 한 군데만 살짝 틀렸으면 통과시키고 알려준다 */
+    if(!moved.length&&!miss.length&&!extra.length&&!infl.length&&spell.length===1&&edit(spell[0][0],spell[0][1])===1)
+      return {ok:true,note:'철자 확인: ‘'+spell[0][0]+'’ → ‘'+spell[0][1]+'’'};
+    var msgs=[],hl=[];
+    if(moved.length||(!miss.length&&!extra.length&&!infl.length&&!spell.length)){
+      msgs.push((moved.length?'‘'+esc(moved.join(' '))+'’ 의 <b>위치</b>가 달라요.':'단어는 모두 맞는데 <b>순서</b>가 달라요.')+' 새 덩어리가 꾸미는 말의 <b>앞</b>에 오는지 <b>뒤</b>에 오는지 다시 생각해 보세요. (영어는 전치사구·to부정사·관계사절이 꾸미는 말 <b>뒤</b>에 와요.)');
+      hl=(st.add||[]).slice();
+    }
+    infl.forEach(function(p){msgs.push('‘'+esc(p[0])+'’ 의 <b>형태</b>를 다시 보세요 (수일치·시제·태).');});
+    spell.forEach(function(p){msgs.push('‘'+esc(p[0])+'’ 의 <b>철자</b>를 확인하세요.');});
+    if(miss.length){
+      var who=[];
+      (d.nodes||[]).forEach(function(n){
+        var nk=keys(n.surface);
+        if(nk.some(function(x){return miss.indexOf(x)>=0;})&&!n.fixed){who.push(n.ko);hl.push(n.id);}
+      });
+      msgs.push('<b>빠진 말</b>이 있어요'+(who.length?': '+who.map(function(x){return '[<b>'+esc(x)+'</b>]';}).join(' ')+' 부분':'')+'.');
+    }
+    if(extra.length){
+      var fut=[];
+      for(var f=k+1;f<d.steps.length;f++)(d.steps[f].add||[]).forEach(function(id){var n=nodeOf(d,id);if(n)fut=fut.concat(keys(n.surface));});
+      var early=extra.filter(function(x){return fut.indexOf(x)>=0;});
+      if(early.length)msgs.push('‘'+esc(early.join(' '))+'’ 은(는) <b>아직 붙일 차례가 아니에요</b>. 이번 단계 덩어리만 붙이세요.');
+      var other=extra.filter(function(x){return early.indexOf(x)<0;});
+      if(other.length)msgs.push('<b>필요 없는 말</b>이 들어갔어요: ‘'+esc(other.join(' '))+'’');
+    }
+    return {ok:false,msg:msgs.join('<br>'),hl:hl};
+  }
+
+  /* ---------- 상태 저장 ---------- */
+  function who(){var n=document.getElementById('gName');return (n&&n.value.trim())||(function(){try{return localStorage.getItem('r77.name');}catch(_){return '';}})()||'(익명)';}
+  function skey(lv,qid){return 'r77bu::'+(CFG.testName||document.title)+'::'+lv+'::'+who()+'::'+qid;}
+  function save(P){try{localStorage.setItem(skey(P.lv,P.d.id),JSON.stringify(P.s));}catch(_){}}
+  function load(lv,qid){try{var r=localStorage.getItem(skey(lv,qid));return r?JSON.parse(r):null;}catch(_){return null;}}
+  function fresh(){return {k:0,ph:'pick',ai:0,found:{},links:{},perr:0,terr:0,text:'',own:'',log:[],done:false,msg:null,hl:[],locked:false};}
+
+  /* ---------- 단계 정보 ---------- */
+  function coreGroups(d){
+    var s0=d.steps[0],g={};
+    (s0.add||[]).forEach(function(id){var n=nodeOf(d,id);if(n&&!n.fixed&&n.clause==='main'&&/^(S|V|O|C)$/.test(n.role))(g[n.role]=g[n.role]||[]).push(id);});
+    return ['S','V','O','C'].filter(function(r){return g[r];}).map(function(r){return {role:r,ids:g[r]};});
+  }
+  function asksOf(P){return P.s.k===0?coreGroups(P.d):(P.d.steps[P.s.k].asks||[]);}
+  function subjIds(P,a){
+    var st=P.d.steps[P.s.k];
+    if(a.clause)return (st.add||[]).filter(function(id){var n=nodeOf(P.d,id);return n&&n.clause===a.clause;});
+    return [a.node];
+  }
+  function inSentence(P){ /* 이미 문장에 들어간 노드 */
+    var on={},lim=P.s.ph==='done'?P.d.steps.length:(P.s.ph==='next'?P.s.k+1:P.s.k);
+    for(var i=0;i<lim;i++)(P.d.steps[i].add||[]).forEach(function(id){on[id]=1;});
+    return on;
+  }
+  function logStep(P){var L=P.s.log[P.s.k];if(!L)L=P.s.log[P.s.k]={pe:0,pr:false,te:0,tr:false};return L;}
+
+  /* ---------- 그리기 ---------- */
+  function render(P){
+    var d=P.d,s=P.s,el=P.el,guide=P.lv==='B1';
+    var steps=d.steps,n=steps.length;
+    var prog=steps.map(function(st,i){
+      var c=(s.ph==='done'||i<s.k||(i===s.k&&s.ph==='next'))?'done':(i===s.k?'cur':'');
+      return '<span class="'+c+'">'+(i===0?'뼈대':'살 '+i)+'</span>';
+    }).join('')+'<span class="'+(s.ph==='done'?'cur':'')+'">완성</span>';
+    var on=inSentence(P),cur={},asks=asksOf(P),a=asks[s.ai];
+    if((s.k>0||s.ph!=='pick')&&s.ph!=='done')(steps[s.k].add||[]).forEach(function(id){cur[id]=1;});
+    var asking={};if(s.ph==='pick'&&a&&s.k>0)subjIds(P,a).forEach(function(id){asking[id]=1;});
+    /* 지시문 */
+    var ask='';
+    if(s.ph==='pick'&&a){
+      if(s.k===0){
+        var left=a.ids.filter(function(id){return !s.found[id];}).length;
+        ask='<b>①</b> 한글 박스에서 <b class="rk r-'+a.role+'">'+ROLE[a.role]+'</b>를 찾아 탭하세요'+(a.ids.length>1?(' ('+left+'개 남음)'):'')+'.';
+      }else{
+        var sub=subjIds(P,a).map(function(id){var x=nodeOf(d,id);return x?x.ko:'';}).join(' ');
+        ask='<b>①</b> 노란 박스 <em>'+esc(sub)+'</em> 은(는) <b>어느 말을 꾸미나요?</b> 꾸밈을 받는 박스를 탭하세요.';
+      }
+    }else if(s.ph==='type'){
+      ask=s.k===0?'<b>②</b> 찾은 <b>주어·동사'+(coreGroups(d).some(function(g){return g.role==='O'||g.role==='C';})?'·목적어(보어)':'')+'</b>만으로 <b>뼈대 문장</b>을 영어로 쓰세요.'
+                 :'<b>②</b> 노란 덩어리를 영어로 바꿔 문장의 <b>알맞은 자리에 끼워 넣으세요</b>. 나머지는 그대로 두면 됩니다.';
+    }else if(s.ph==='next'){
+      ask=s.k+1<n?'잘했어요! 다음 단계에서 살을 하나 더 붙입니다.':'마지막 단계까지 끝났어요!';
+    }else if(s.ph==='done'){
+      ask='🎉 <b>문장 완성!</b> 아래 문장이 이 문항의 답으로 제출됩니다.';
+    }
+    var boxes=(d.nodes||[]).map(function(x){
+      var cls='bb';
+      if(x.fixed)cls+=' fx';
+      else if(cur[x.id])cls+=' new';
+      else if(on[x.id]||s.found[x.id])cls+=' in';
+      else if(s.k>0||s.ph!=='pick')cls+=' dim';
+      if(asking[x.id])cls+=' ask';
+      if((s.hl||[]).indexOf(x.id)>=0)cls+=' hl';
+      var role=s.found[x.id]?'<span class="r r-'+s.found[x.id]+'">'+ROLE[s.found[x.id]]+'</span>':'';
+      var en='';
+      if(x.fixed)en='<span class="e">'+esc(x.surface)+'</span>';
+      else if(guide&&x.en&&x.en.length)en='<span class="e">'+esc(x.en.join(' / '))+(x.inflect?'<em class="tagv">변형</em>':'')+'</span>';
+      var lk=s.links[x.id]!==undefined?'<span class="lk">↪ '+(s.links[x.id]?esc((nodeOf(d,s.links[x.id])||{}).ko||''):'문장 전체')+' 꾸밈</span>':'';
+      return '<button type="button" class="'+cls+'" data-n="'+esc(x.id)+'"'+(x.fixed?' tabindex="-1"':'')+'>'+role+'<span class="k">'+esc(x.ko)+'</span>'+en+lk+(x.fixed?'<span class="fxl">인쇄됨</span>':'')+'</button>';
+    }).join('');
+    var bank=(!guide)?'<div class="bank">'+(d.chunks||[]).map(function(c){return '<span class="bk">'+esc(c)+'</span>';}).join('<span class="bk-sep">/</span>')+'</div>':'';
+    /* 지금까지 쌓은 문장 */
+    var upto=s.ph==='done'?n:(s.ph==='next'?s.k+1:s.k);
+    var lad='';
+    if(upto>0){
+      lad='<div class="bu-lad">'+steps.slice(0,upto).map(function(st,i){
+        var L=s.log[i]||{};
+        return '<div><b>'+(i===0?'뼈대':'살 '+i)+'</b>'+esc(st.text)+(L.tr?' <i class="rvd">정답 공개</i>':'')+'</div>';
+      }).join('')+'</div>';
+    }
+    var whole=(s.ph==='pick'&&s.k>0)?'<button type="button" class="bu-btn sub bu-whole">문장 전체를 꾸밈</button>':'';
+    var inp='';
+    if(s.ph==='type'){
+      inp='<div class="bu-row"><input class="bu-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(s.k===0?'예) 주어 + 동사 (+ 목적어)':'')+'" value="'+esc(s.text)+'">'+
+          '<button type="button" class="bu-btn bu-chk">확인</button></div>';
+    }else if(s.ph==='next'){
+      inp='<div class="bu-row"><button type="button" class="bu-btn bu-next">'+(s.k+1<n?'다음 단계 ▶':'완성 ✔')+'</button></div>';
+    }else if(s.ph==='done'){
+      var lastL=s.log[n-1]||{};
+      inp=(lastL.tr?'<div class="bu-fl">내가 쓴 마지막 문장 <small>(정답은 위 사다리의 마지막 줄)</small></div>':'<div class="bu-fl">내가 완성한 문장</div>')+'<div class="bu-final-show'+(lastL.tr?' wrong':'')+'">'+esc(s.own||steps[n-1].text)+'</div>';
+    }
+    var msg=s.msg?'<div class="bu-msg '+s.msg.c+'">'+s.msg.h+'</div>':'';
+    el.innerHTML='<div class="bu-prog">'+prog+'</div>'+(ask?'<div class="bu-ask">'+ask+'</div>':'')+bank+
+      '<div class="bu-boxes">'+boxes+'</div>'+whole+lad+inp+msg;
+    if(P.s.locked)el.classList.add('locked');else el.classList.remove('locked');
+    var fin=P.q.querySelector('.bu-final');
+    if(fin){fin.setAttribute('data-log',summary(P));}
+    var ti=el.querySelector('.bu-in');
+    if(ti&&P.focus){P.focus=false;try{ti.focus();var L=ti.value.length;ti.setSelectionRange(L,L);}catch(_){}}
+  }
+  function summary(P){
+    return P.d.steps.map(function(st,i){
+      var L=P.s.log[i];if(!L)return (i===0?'뼈대':'살'+i)+':-';
+      var t=L.tr?'정답공개':(L.te?('힌트후✔'):'✔');
+      return (i===0?'뼈대':'살'+i)+':'+(L.pr?'찾기공개/':(L.pe?'찾기힌트/':''))+t;
+    }).join(' · ');
+  }
+
+  /* ---------- 동작 ---------- */
+  function setMsg(P,c,h,hl){P.s.msg={c:c,h:h};P.s.hl=hl||[];}
+  function nextAsk(P){
+    var s=P.s;s.ai++;s.perr=0;
+    if(s.ai>=asksOf(P).length){
+      s.ph='type';s.terr=0;
+      s.text=s.k>0?(P.d.steps[s.k-1].text||''):'';
+      P.focus=true;
+    }
+  }
+  function tap(P,id){
+    var s=P.s,d=P.d;if(s.locked||s.ph!=='pick')return;
+    var n=nodeOf(d,id);if(!n)return;
+    var asks=asksOf(P),a=asks[s.ai];if(!a)return;
+    var L=logStep(P);
+    if(n.fixed){setMsg(P,'info','회색 박스는 문제에 <b>이미 인쇄된 부분</b>이에요. 다른 박스를 고르세요.');return;}
+    if(s.k===0){
+      if(a.ids.indexOf(id)>=0&&!s.found[id]){
+        s.found[id]=a.role;
+        var left=a.ids.filter(function(x){return !s.found[x];}).length;
+        if(left){setMsg(P,'ok','✔ 맞아요! '+ROLE[a.role]+'가 하나 더 있어요.');return;}
+        setMsg(P,'ok','✔ 맞아요! [<b>'+esc(n.ko)+'</b>] 이(가) '+ROLE[a.role]+'예요.');
+        nextAsk(P);return;
+      }
+      if(s.found[id]){setMsg(P,'info','그 박스는 이미 <b>'+ROLE[s.found[id]]+'</b>로 찾았어요.');return;}
+      s.perr++;L.pe++;
+      var sub=(n.clause&&n.clause!=='main'&&/^(S|V|O|C|CL)$/.test(n.role));
+      if(s.perr>=2){
+        a.ids.forEach(function(x){s.found[x]=a.role;});L.pr=true;
+        setMsg(P,'bad','정답을 표시했어요: '+a.ids.map(function(x){return '[<b>'+esc((nodeOf(d,x)||{}).ko)+'</b>]';}).join(' ')+' 이(가) <b>'+ROLE[a.role]+'</b>예요.',a.ids);
+        nextAsk(P);return;
+      }
+      if(sub)setMsg(P,'hint','[<b>'+esc(n.ko)+'</b>] 은(는) <b>문장 속 작은 절</b>(~면, ~때, ~하는 등) 안에 있는 말이에요. 💡 그 절은 나중에 붙이니, <b>문장 전체</b>의 '+ROLE[a.role]+'를 찾으세요.');
+      else setMsg(P,'hint','[<b>'+esc(n.ko)+'</b>] 은(는) '+ROLE[a.role]+'가 아니에요. 💡 '+PICK_HINT[a.role]);
+      P.bad=id;return;
+    }
+    /* 꾸밈 대상 찾기 */
+    var subj=subjIds(P,a);
+    if(subj.indexOf(id)>=0){setMsg(P,'info','노란 박스 <b>자신</b>이 아니라, 그 말이 <b>꾸며 주는 말</b>을 탭하세요.');return;}
+    pickTarget(P,a,subj,id);
+  }
+  function pickTarget(P,a,subj,id){
+    var s=P.s,d=P.d,L=logStep(P);
+    var rep=(subj.indexOf(a.node)>=0)?a.node:subj[0];
+    var adv=a.clause&&(P.d.clauses||[]).some(function(c){return c.id===a.clause&&c.type==='ADV';});
+    if(id===(a.target||null)||(adv&&id===null)){
+      s.links[rep]=a.target||null;
+      setMsg(P,'ok','✔ 맞아요! '+(adv?'이 부사절은 [<b>'+esc((nodeOf(d,a.target)||{}).ko)+'</b>] 를 중심으로 <b>문장 전체</b>를 꾸며요.':(a.target?'[<b>'+esc((nodeOf(d,a.target)||{}).ko)+'</b>] 을(를) 꾸며요.':'<b>문장 전체</b>를 꾸며요.')));
+      nextAsk(P);return;
+    }
+    s.perr++;L.pe++;
+    if(s.perr>=2){
+      s.links[rep]=a.target||null;L.pr=true;
+      setMsg(P,'bad','정답을 표시했어요: '+(a.target?'[<b>'+esc((nodeOf(d,a.target)||{}).ko)+'</b>] 을(를) 꾸밉니다.':'<b>문장 전체</b>를 꾸밉니다.'),a.target?[a.target]:[]);
+      nextAsk(P);return;
+    }
+    setMsg(P,'hint','다시 생각해 보세요. 💡 한국어에서는 <b>꾸미는 말 바로 뒤</b>에 꾸밈을 받는 말이 오는 경우가 많아요. 뜻이 자연스럽게 이어지는 말을 찾아보세요.');
+    if(id)P.bad=id;
+  }
+  function check(P){
+    var s=P.s,d=P.d;if(s.locked||s.ph!=='type')return;
+    var inp=P.el.querySelector('.bu-in');var v=inp?inp.value:'';
+    s.text=v;
+    var r=grade(d,s.k,v);
+    if(r.empty){setMsg(P,'info',r.msg);return;}
+    var L=logStep(P);
+    s.own=v;
+    if(r.ok){
+      s.ph='next';
+      setMsg(P,'ok','✔ 정답! <b>'+esc(d.steps[s.k].text)+'</b>'+(r.note?'<br><small>'+esc(r.note)+'</small>':''));
+      return;
+    }
+    s.terr++;L.te++;
+    if(s.terr>=2){
+      L.tr=true;s.ph='next';s.text=d.steps[s.k].text;
+      setMsg(P,'bad','<b>정답 공개</b> — '+esc(d.steps[s.k].text)+'<br><small>'+r.msg+'</small><br>다음 단계는 이 정답 문장에서 이어갑니다.',r.hl);
+      return;
+    }
+    setMsg(P,'hint','🤔 다시 한 번! '+r.msg,r.hl);
+  }
+  function next(P){
+    var s=P.s;if(s.ph!=='next')return;
+    s.k++;s.ai=0;s.perr=0;s.terr=0;s.msg=null;s.hl=[];
+    if(s.k>=P.d.steps.length){
+      s.k=P.d.steps.length-1;s.ph='done';s.done=true;
+      var fin=P.q.querySelector('.bu-final');
+      if(fin){fin.value=s.own||'';fin.dispatchEvent(new Event('input',{bubbles:true}));}
+      return;
+    }
+    s.ph='pick';
+    if(!asksOf(P).length){s.ph='type';s.text=P.d.steps[s.k-1].text;P.focus=true;}
+  }
+
+  /* ---------- 문항 연결 ---------- */
+  var players={};
+  function mount(q,lv){
+    var qid=q.getAttribute('data-qid'),d=byId(qid),el=q.querySelector('.bu');
+    if(!el)return;
+    if(!d||!d.steps||!d.steps.length||!d.nodes||!d.nodes.length){
+      el.innerHTML='<div class="bu-msg info">이 문항은 빌드업 단계 자료가 없어 완성 문장을 바로 씁니다.</div>';
+      var f=q.querySelector('.bu-final');if(f){f.type='text';f.className='bl bu-final';f.placeholder='완성 문장을 쓰세요';}
+      return;
+    }
+    var P={q:q,el:el,d:d,lv:lv,s:load(lv,qid)||fresh()};
+    players[lv+'::'+qid]=P;
+    if(!P.s.log)P.s=fresh();
+    if(P.s.ph==='pick'&&!asksOf(P).length){P.s.ph='type';P.s.text=P.s.k>0?d.steps[P.s.k-1].text:'';}
+    el.onclick=function(e){
+      var t=e.target.closest?e.target.closest('button'):null;if(!t||!el.contains(t))return;
+      P.bad=null;
+      if(t.hasAttribute('data-n'))tap(P,t.getAttribute('data-n'));
+      else if(t.classList.contains('bu-whole')){var a=asksOf(P)[P.s.ai];if(a&&P.s.ph==='pick'&&!P.s.locked)pickTarget(P,a,subjIds(P,a),null);}
+      else if(t.classList.contains('bu-chk')){if(Date.now()-lastChk<400)return;lastChk=Date.now();check(P);}
+      else if(t.classList.contains('bu-next')){next(P);P.focus=P.s.ph==='type';}
+      else return;
+      save(P);render(P);
+      if(P.bad){var b=el.querySelector('[data-n="'+P.bad+'"]');if(b){b.classList.add('bad');}}
+      var nx=el.querySelector('.bu-next');if(nx)try{nx.focus();}catch(_){}
+    };
+    el.oninput=function(e){if(e.target.classList.contains('bu-in')){P.s.text=e.target.value;save(P);}};
+    var lastChk=0;
+    el.onkeydown=function(e){if(e.key==='Enter'&&e.target.classList.contains('bu-in')){e.preventDefault();if(e.isComposing||e.keyCode===229||e.repeat||Date.now()-lastChk<400)return;lastChk=Date.now();check(P);save(P);render(P);var nx=el.querySelector('.bu-next');if(nx)try{nx.focus();}catch(_){}}};
+    render(P);
+  }
+  function open(lv){
+    document.querySelectorAll('.lvsec[data-lv="'+lv+'"] .q, .ws>.q').forEach(function(q){if(q.querySelector('.bu'))mount(q,lv);});
+  }
+  window.BU={
+    open:open,
+    reset:function(lv,qid){
+      try{localStorage.removeItem(skey(lv,qid));}catch(_){}
+      var q=document.querySelector('.lvsec[data-lv="'+lv+'"] .q[data-qid="'+qid+'"]');
+      if(q){var f=q.querySelector('.bu-final');if(f)f.value='';mount(q,lv);}
+    },
+    lock:function(lv){Object.keys(players).forEach(function(k){var P=players[k];if(P.lv===lv){P.s.locked=true;render(P);}});},
+    unlock:function(lv){Object.keys(players).forEach(function(k){var P=players[k];if(P.lv===lv){P.s.locked=false;render(P);}});},
+    _grade:grade
+  };
+  /* 미리보기(시작 화면이 없는 페이지)에서는 바로 띄운다 */
+  if(!document.getElementById('gate')){
+    var lv=(document.querySelector('.bu')||{getAttribute:function(){return 'B1';}}).getAttribute('data-lv')||'B1';
+    document.querySelectorAll('.q').forEach(function(q){if(q.querySelector('.bu'))mount(q,lv);});
+  }
+})();</script>
+<script>
+(function(){
+var CFG=window.WS_CONFIG||{};var DATA=window.RANK77||[];
+var cur=null, startAt=null, submitted={}, okEmpty=false;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lvName(k){var m={"B1":"B1 · 빌드업 안내","B2":"B2 · 빌드업 자립","-2":"-2레벨 · 뼈대 영작","-1":"-1레벨 · 순서 번호","0":"0레벨 · 원본","1":"+1레벨 · 일부 가림","2":"+2레벨 · 절반 가림"};return m[k]||k;}
+function lvInfo(k){var m={
+  "B1":"한글 박스에서 주어·동사·목적어를 직접 찾아 뼈대 문장을 쓰고, 수식어가 꾸미는 말을 찾아 한 덩어리씩 끼워 넣으며 문장을 완성합니다. 박스에 영어 묶음이 함께 보여요. 틀리면 한 번은 힌트, 두 번째엔 정답을 보여줍니다.",
+  "B2":"B1과 같은 순서로 뼈대 → 살 붙이기를 합니다. 영어 묶음은 위쪽 제시어 은행에만 있어요.",
+  "-2":"한글 묶음 중 진한 박스(주어·동사·목적어)만 이어서 문장 뼈대를 영작합니다. 「변형」 태그가 붙은 묶음은 어형을 바꿔야 합니다. 가장 쉬운 단계입니다.",
+  "-1":"한글 묶음에 붙은 번호 순서대로 전체 문장을 영작합니다.",
+  "0":"문제집 그대로입니다. 한글 해석과 제시어만 보고 밑줄에 직접 타이핑합니다.",
+  "1":"제시어 묶음의 약 30%가 ? 로 가려집니다. 나머지는 그대로 보이니 0레벨에서 한 걸음만 더 나아가면 됩니다.",
+  "2":"제시어 묶음의 약 50%가 ? 로 가려집니다. 절반만 보고 나머지는 한글 해석만으로 복원해야 하는 가장 어려운 단계입니다."};return m[k]||"";}
+
+/* ---------- 임시저장 ---------- */
+function who(){var n=$("gName");return (n&&n.value.trim())||localStorage.getItem("r77.name")||"(익명)";}
+function dkey(lv){return "r77draft::"+(CFG.testName||document.title)+"::"+lv+"::"+who();}
+function akey(lv){return "r77done::"+(CFG.testName||document.title)+"::"+lv+"::"+who();}
+var saveT=null;
+function saveDraft(){
+  if(!cur)return;
+  var o={};document.querySelectorAll('.lvsec[data-lv="'+cur+'"] .q').forEach(function(q){
+    var qid=q.getAttribute("data-qid");o[qid]=[].slice.call(q.querySelectorAll("[data-role=blank]")).map(function(i){return i.value;});});
+  try{localStorage.setItem(dkey(cur),JSON.stringify({t:Date.now(),v:o}));}catch(_){}}
+function queueSave(){if(saveT)clearTimeout(saveT);saveT=setTimeout(saveDraft,350);}
+function restoreDraft(lv){
+  var raw=null;try{raw=localStorage.getItem(dkey(lv));}catch(_){}
+  if(!raw)return false;
+  try{var o=JSON.parse(raw).v||{};var any=false;
+    document.querySelectorAll('.lvsec[data-lv="'+lv+'"] .q').forEach(function(q){
+      var a=o[q.getAttribute("data-qid")];if(!a)return;
+      [].slice.call(q.querySelectorAll("[data-role=blank]")).forEach(function(inp,i){if(a[i]){inp.value=a[i];any=true;}});});
+    return any;}catch(_){return false;}}
+
+/* ---------- 이탈 방지 ---------- */
+var dirty=false;
+function markDirty(){dirty=true;}
+window.addEventListener("beforeunload",function(e){
+  if(!cur||!dirty||submitted[cur]||cur.charAt(0)==="B")return;
+  e.preventDefault();e.returnValue="";return "";});
+function pushGuard(){try{history.pushState({r77:1},"",location.href);}catch(_){}}
+window.addEventListener("popstate",function(){
+  if(cur&&!submitted[cur]){
+    pushGuard();
+    banner("info","<b>⛔ 뒤로가기가 막혀 있습니다.</b>지금까지 입력한 답이 지워지지 않도록 화면 이동을 막았습니다. 답은 자동 저장되어 있으니 안심하고 계속 푸세요. 정말 나가려면 브라우저 탭을 닫으면 됩니다.");
+  }else{pushGuard();}});
+/* 당겨서 새로고침 차단 (맨 위에서 아래로 당기는 동작만 차단) */
+var ty=0;
+document.addEventListener("touchstart",function(e){ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchmove",function(e){
+  var y=e.touches[0].clientY;
+  var top=(window.scrollY||document.documentElement.scrollTop||0);
+  if(top<=0&&y>ty+6&&e.cancelable){
+    e.preventDefault();
+    if(cur&&!submitted[cur])banner("info","<b>🔄 새로고침이 막혀 있습니다.</b>화면을 당겨 새로고침하면 답안이 사라질 수 있어 막아두었습니다. 입력한 답은 자동 저장됩니다.");
+  }},{passive:false});
+
+/* ---------- 배너 ---------- */
+function banner(cls,html){var b=$("banner");if(!b)return;b.className="banner show "+cls;b.innerHTML=html;b.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function clearBanner(){var b=$("banner");if(b)b.className="banner";}
+function gerr(msg){var e=$("gErr");if(!e)return;e.textContent=msg||"";e.className="gerr"+(msg?" show":"");}
+
+/* ---------- 게이트 ---------- */
+var pick=(CFG.levels&&CFG.levels[0])||"-2";
+function paintInfo(){var el=$("gLvInfo");if(el)el.textContent=lvInfo(pick);}
+function initGate(){
+  try{var n=localStorage.getItem("r77.name");if(n&&$("gName"))$("gName").value=n;
+      var g=localStorage.getItem("r77.grade");if(g&&$("gGrade"))$("gGrade").value=g;}catch(_){}
+  document.querySelectorAll("#gLv .lvb").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#gLv .lvb").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");pick=b.getAttribute("data-lv");paintInfo();});});
+  paintInfo();
+  $("gStart").addEventListener("click",function(){
+    var n=$("gName").value.trim();
+    if(!n){gerr("이름을 입력해주세요. 작성 중인 답을 이름으로 임시 저장합니다.");$("gName").focus();return;}
+    if(!$("gGrade").value){gerr("학년을 선택해주세요.");$("gGrade").focus();return;}
+    gerr("");
+    try{localStorage.setItem("r77.name",n);localStorage.setItem("r77.grade",$("gGrade").value);}catch(_){}
+    openLevel(pick);});}
+function backToGate(){
+  saveDraft();
+  cur=null;dirty=false;clearBanner();endRetry();
+  document.querySelectorAll(".lvsec").forEach(function(s){s.style.display="none";});
+  $("bar").style.display="none";$("gate").style.display="flex";
+  window.scrollTo(0,0);}
+window.backToGate=backToGate;
+function openLevel(lv){
+  cur=lv;dirty=false;okEmpty=false;startAt=new Date();
+  endRetry();wrong[lv]=[];round[lv]=0;best[lv]={};orig[lv]=null;last[lv]={};shown[lv]={};
+  $("gate").style.display="none";
+  document.querySelectorAll(".lvsec").forEach(function(s){s.style.display=(s.getAttribute("data-lv")===lv)?"":"none";});
+  $("bar").style.display="flex";
+  $("tLv").textContent=lvName(lv);
+  $("tNm").textContent=who()+" · "+($("gGrade").value||"")+" · "+(CFG.testName||"");
+  var btn=$("bSubmit");btn.disabled=false;btn.textContent="✅ 제출하기";btn.style.display=(lv.charAt(0)==="B")?"none":"";
+  document.querySelectorAll('.lvsec[data-lv="'+lv+'"] [data-role=fb]').forEach(function(f){f.className="fb";f.innerHTML="";});
+  document.querySelectorAll('.lvsec[data-lv="'+lv+'"] [data-role=blank]').forEach(function(i){i.disabled=false;});
+  submitted[lv]=false;
+  pushGuard();
+  var had=restoreDraft(lv);
+  if(window.BU&&lv.charAt(0)==="B"){BU.open(lv);BU.unlock(lv);}
+  if(had)banner("info","<b>💾 저장해 둔 답안을 복원했습니다.</b>이전에 쓰다 만 내용이 그대로 들어가 있습니다.");else clearBanner();
+  window.scrollTo(0,0);}
+/* ---------- 수집 / 제출 ---------- */
+function fmt2(n){return (n<10?"0":"")+n;}
+function fmtRange(a,b){function dd(x){return x.getFullYear()+"-"+fmt2(x.getMonth()+1)+"-"+fmt2(x.getDate());}
+  function tt(x){return fmt2(x.getHours())+":"+fmt2(x.getMinutes());}
+  var ds=dd(a),de=dd(b);return ds===de?(ds+" "+tt(a)+"~"+tt(b)):(ds+" "+tt(a)+"~"+de+" "+tt(b));}
+function byId(id){for(var i=0;i<DATA.length;i++){if(DATA[i].id===id)return DATA[i];}return null;}
+function rubric(d,lv){
+  var L=[];
+  if(lv.charAt(0)==="B"){
+    L.push(d.full||"");
+    L.push("[채점] 뼈대에서 수식어를 하나씩 붙여 완성한 빌드업 학습의 마지막 문장이다. 학생은 문제에 인쇄된 부분까지 포함한 문장 전체를 썼을 수 있고, 인쇄된 부분이 빠져 있어도 감점하지 말 것. 모범답안과 어순이 같으면 기본 70%, 어형(수일치·시제·태·분사)까지 정확하면 만점. 어순 자체가 틀리면 30% 이하. 대소문자·구두점 차이는 감점하지 않고 단순 철자 오류는 소폭만 감점한다. 어형이 틀리면 감점 사유에 아래 어법 포인트를 반드시 적을 것. 학생이 끝까지 완성하지 못해 비어 있으면 0점.");
+  }else if(lv==="-2"){
+    L.push(d.skeleton&&d.skeleton.text||"");
+    L.push("[채점] 이 문항은 \u0027문장 뼈대만 쓰기\u0027 단계다. 주어·동사(목적어가 있으면 목적어, 접속사가 이끄는 종속절이 있으면 그 절까지)가 들어 있고 어형(수일치·시제·태)이 맞으면 만점. 수식어를 더 썼다고 감점하지 말 것. 반대로 주어의 of 이하(예: of coral reefs)나 동사에 붙는 부사를 생략하고 더 짧게 쓴 답도, 주어·동사가 분명하고 어형이 맞으면 만점으로 인정하라. 어순이 맞고 어형만 틀리면 70% 부분점수를 주고, 감점 사유에 아래 어법 포인트를 반드시 적을 것. 대소문자·구두점 차이는 감점하지 않는다.");
+    if(d.skeleton&&d.skeleton.alts&&d.skeleton.alts.length)L.push("[허용답안] "+d.skeleton.alts.join(" / "));
+  }else{
+    L.push((d.blanks||[]).join(" ‖ "));
+    L.push("[완성문장] "+(d.full||""));
+    L.push("[채점] 빈칸이 여러 개면 ‖ 로 구분된 순서대로 대응하지만, 칸 나눔은 참고일 뿐이다. 학생 답을 모두 이어 붙인 문장이 [완성문장]과 사실상 같으면 칸 경계가 다르거나 한 칸이 비어 있어도 만점으로 하고, 칸 배치만을 이유로는 절대 감점하지 마라. 그 다음 어순이 모범답안과 같으면 기본 70%, 어형(수일치·시제·태·분사)까지 정확하면 만점. 어순 자체가 틀리면 30% 이하. 대소문자·구두점 차이는 감점하지 않고, 단순 철자 오류는 소폭만 감점한다. 어형이 틀린 경우 감점 사유에 아래 어법 포인트를 반드시 적을 것.");
+  }
+  if(d.grammar)L.push("[어법포인트] "+d.grammar+(d.rank?(" ("+d.rank+")"):""));
+  L.push("[한글] "+(d.korean||""));
+  return L.filter(Boolean).join("\n");}
+/* ---------- 오답 재도전 ---------- */
+var retryIds=null, wrong={}, round={}, best={}, orig={}, last={}, shown={};
+function inRetry(qid){return !retryIds||retryIds.indexOf(qid)>=0;}
+function activeQs(){return [].slice.call(document.querySelectorAll('.lvsec[data-lv="'+cur+'"] .q')).filter(function(q){return inRetry(q.getAttribute("data-qid"));});}
+function showRetryBtn(n){var b=$("bRetry");if(!b)return;if(n>0){b.style.display="";b.textContent="🔁 오답 재도전 ("+n+"문항)";}else{b.style.display="none";}}
+function retryBtnHtml(n){return n>0?("<br><button class='bretry' onclick='startRetry()'>🔁 오답 재도전 ("+n+"문항)</button> <span style='font-size:14px;'>부분점수·오답 문항만 정답을 가리고 다시 풀 수 있습니다.</span>"):"";}
+function answerHtml(d){var ans=(cur==="-2")?((d.skeleton&&d.skeleton.text)||""):(cur.charAt(0)==="B"?(d.full||""):((d.blanks||[]).join(" ")));
+  return '<div style="margin-top:6px;color:#1f6b5e;"><b style="display:inline">정답 ▸</b> '+esc(ans)+'</div>'+(d.grammar?'<div style="margin-top:3px;color:#8a5a2b;">어법 ▸ '+esc(d.grammar)+'</div>':"");}
+function fbFull(qid,extra){
+  var L=last[cur][qid];if(!L)return;var d=byId(qid)||{};
+  var cls=(L.m>0&&L.a>=L.m)?"ok":(L.a<=0?"bad":"partial");
+  var icon=cls==="ok"?"✅ 정답":(cls==="bad"?"❌ 오답":"▲ 부분점수");
+  setFb(qid,cls,(L.retry?"🔁 재도전 ":"")+icon+" "+L.a+" / "+L.m+"점",(L.reason?esc(L.reason):"")+(extra||"")+answerHtml(d));
+  shown[cur][qid]=1;}
+function endRetry(){
+  retryIds=null;showRetryBtn(0);
+  document.querySelectorAll(".q").forEach(function(q){q.style.display="";});}
+function startRetry(){
+  if(!cur||!submitted[cur])return;
+  var ids=(wrong[cur]||[]).slice();if(!ids.length)return;
+  retryIds=ids;round[cur]=(round[cur]||0)+1;
+  submitted[cur]=false;dirty=false;okEmpty=false;startAt=new Date();
+  showRetryBtn(0);
+  document.querySelectorAll('.lvsec[data-lv="'+cur+'"] .q').forEach(function(q){
+    var qid=q.getAttribute("data-qid");
+    if(ids.indexOf(qid)<0){q.style.display="none";return;}
+    q.style.display="";
+    var s=last[cur][qid]||best[cur][qid]||{a:0,m:0};
+    var f=q.querySelector("[data-role=fb]");
+    if(f){f.className="fb show wait";f.innerHTML="<b>🔁 재도전 문항 · 지난 점수 "+s.a+" / "+s.m+"점</b>정답은 다시 제출하면 공개됩니다. 지난 답을 고쳐서 다시 써 보세요.";}
+    [].slice.call(q.querySelectorAll("[data-role=blank]")).forEach(function(i){i.disabled=false;});
+    if(window.BU&&cur.charAt(0)==="B")BU.reset(cur,qid);});
+  $("tLv").textContent=lvName(cur)+" · 재도전 "+round[cur]+"회";
+  var btn=$("bSubmit");btn.disabled=false;btn.textContent="✅ 재도전 제출";
+  pushGuard();
+  banner("info","<b>🔁 오답 재도전 "+round[cur]+"회 — "+ids.length+"문항</b>부분점수를 받았거나 틀린 문항만 남겼습니다. 다시 풀고 [✅ 재도전 제출]을 누르세요. 다시 맞힌 문항은 레벨 점수에 반영됩니다.");
+  window.scrollTo(0,0);}
+window.startRetry=startRetry;
+
+function collect(){
+  var out=[],subjMax=0;
+  activeQs().forEach(function(q){
+    var qid=q.getAttribute("data-qid");var pts=+(q.getAttribute("data-points")||0);
+    var d=byId(qid)||{};
+    var vals=[].slice.call(q.querySelectorAll("[data-role=blank]")).map(function(i){return i.value.trim();});
+    subjMax+=pts;
+    out.push({qid:qid,no:d.no||0,type:"interp",max:pts,stem:(d.korean||""),
+              student:vals.join(" ‖ "),answer:rubric(d,cur),autoGraded:false,
+              process:((q.querySelector(".bu-final")||{getAttribute:function(){return "";}}).getAttribute("data-log")||""),
+              hints:(cur==="-2"?((d.skeleton&&d.skeleton.alts)||[]):[(d.full||"")])});});
+  return {rows:out,subjMax:subjMax};}
+function payload(){
+  var c=collect();var end=new Date();var st=startAt||end;
+  return {testName:(CFG.testName||document.title),level:"Rank77 "+lvName(cur)+(retryIds?(" (재도전 "+round[cur]+"회)"):""),
+    student:who(),grade:($("gGrade")?$("gGrade").value:""),threshold:(CFG.threshold!=null?CFG.threshold:80),
+    startedAt:st.toISOString(),submittedAt:end.toISOString(),timeRange:fmtRange(st,end),
+    objectiveEarned:0,objectiveMax:0,subjectiveMax:c.subjMax,questions:c.rows};}
+function setFb(qid,cls,title,body){
+  var q=document.querySelector('.lvsec[data-lv="'+cur+'"] .q[data-qid="'+qid+'"]');if(!q)return;
+  var f=q.querySelector("[data-role=fb]");if(!f)return;
+  f.className="fb show "+cls;f.innerHTML="<b>"+title+"</b>"+(body||"");}
+function revealAnswers(){
+  activeQs().forEach(function(q){
+    var d=byId(q.getAttribute("data-qid"));if(!d)return;
+    var ans=(cur==="-2")?((d.skeleton&&d.skeleton.text)||""):(cur.charAt(0)==="B"?(d.full||""):((d.blanks||[]).join(" ")));
+    var f=q.querySelector("[data-role=fb]");if(!f)return;
+    f.innerHTML+='<div style="margin-top:6px;color:#1f6b5e;"><b style="display:inline">정답 ▸</b> '+esc(ans)+'</div>'+
+      (d.grammar?'<div style="margin-top:3px;color:#8a5a2b;">어법 ▸ '+esc(d.grammar)+'</div>':"");
+    [].slice.call(q.querySelectorAll("[data-role=blank]")).forEach(function(i){i.disabled=true;});});}
+function submitLevel(){
+  if(!cur)return;
+  if(submitted[cur]){banner("info","<b>이미 제출한 레벨입니다.</b>다른 레벨에 도전하려면 위 [↔ 레벨 변경] 버튼을 누르세요."+retryBtnHtml((wrong[cur]||[]).length));return;}
+  var empty=0;
+  activeQs().forEach(function(q){q.querySelectorAll("[data-role=blank]").forEach(function(i){if(!i.value.trim())empty++;});});
+  if(empty&&!okEmpty){okEmpty=true;
+    var b2=$("bSubmit");if(b2)b2.textContent="⚠ 그래도 제출";
+    banner("bad",cur.charAt(0)==="B"?("<b>끝까지 완성하지 않은 문항이 "+empty+"개 있습니다.</b>그래도 제출하려면 제출 버튼을 한 번 더 누르세요. 완성하지 않은 문항은 0점 처리됩니다."):("<b>비어 있는 칸이 "+empty+"개 있습니다.</b>그래도 제출하려면 제출 버튼을 한 번 더 누르세요. 빈칸은 0점 처리됩니다."));
+    return;}
+  saveDraft();
+  var p=payload();var isRetry=!!retryIds;var rn=round[cur]||0;var lv=cur;
+  var btn=$("bSubmit");btn.disabled=true;btn.textContent="⏳ 채점 중…";
+  if(!CFG.endpoint){
+    p.questions.forEach(function(r){setFb(r.qid,"wait","📄 정답 확인","");});
+    banner("info","<b>구글시트가 연결되어 있지 않습니다.</b>아래에 공개된 정답과 비교해 직접 확인하세요. (채점 점수가 없어 오답 재도전은 구글시트가 연결된 문제지에서만 쓸 수 있습니다.)");
+    revealAnswers();if(window.BU)BU.lock(cur);submitted[cur]=true;dirty=false;btn.textContent="제출 완료";return;}
+  p.questions.forEach(function(r){setFb(r.qid,"wait","⏳ 채점 중…","");});
+  banner("info","<b>⏳ 채점 중입니다…</b>AI가 어순과 어형을 함께 보고 채점합니다. 잠시만 기다려 주세요.");
+  fetch(CFG.endpoint,{method:"POST",body:JSON.stringify(p)}).then(function(r){return r.json();}).then(function(res){
+    if(!res||!res.ok){throw new Error((res&&res.error)||"채점 응답 오류");}
+    if(cur!==lv)return;
+    var earned=0,max=0,got={};
+    (res.grades||[]).forEach(function(g){
+      var m=Number(g.max)||0,a=Number(g.awarded)||0;earned+=a;max+=m;got[g.qid]=1;
+      var prev=best[lv][g.qid];
+      if(!prev||a>prev.a||!prev.m)best[lv][g.qid]={a:a,m:m};
+      last[lv][g.qid]={a:a,m:m,reason:g.reason||"",retry:isRetry,kept:((isRetry&&prev&&a<prev.a)?prev.a:null)};});
+    if(!max){max=p.subjectiveMax;}
+    /* 채점 응답에 빠진 문항은 0점으로 간주해 재도전 대상에 넣는다 */
+    p.questions.forEach(function(r){if(!got[r.qid]){if(!best[lv][r.qid])best[lv][r.qid]={a:0,m:r.max};last[lv][r.qid]={a:0,m:r.max,reason:"채점 응답에 없는 문항",retry:isRetry,kept:null};}});
+    var tE=0,tM=0,w=[];
+    for(var k in best[lv]){var s=best[lv][k];tE+=s.a;tM+=s.m;if(s.m>0&&s.a<s.m)w.push(k);}
+    wrong[lv]=w;
+    if(!isRetry)orig[lv]={e:earned,m:max};
+    var pct=tM?Math.round(tE/tM*100):0;
+    var pass=pct>=p.threshold;
+    try{localStorage.setItem(akey(lv),JSON.stringify({pct:pct,at:Date.now(),retry:rn}));}catch(_){}
+    var head,body;
+    if(!isRetry){
+      head=(pass?"✅ 통과":"❌ 미통과")+" — "+earned+" / "+max+"점 ("+pct+"%)";
+      body="기준 "+p.threshold+"% · 결과가 구글시트에 기록되었습니다. 문항별 채점 사유와 정답을 아래에서 확인하세요.";
+    }else{
+      var o=orig[lv]||{e:0,m:tM};
+      head="🔁 재도전 "+rn+"회 결과 — 다시 푼 "+p.questions.length+"문항에서 "+earned+" / "+max+"점";
+      body="<b style='font-size:15.5px;'>레벨 점수(문항별 최고점 반영): 처음 "+o.e+" / "+o.m+"점 → 지금 "+tE+" / "+tM+"점 ("+pct+"%) · "+(pass?"✅ 통과":"❌ 미통과")+"</b>"+
+        "<br>기준 "+p.threshold+"% · 재도전 기록은 구글시트에 「재도전 "+rn+"회」로 따로 남습니다. 아래 문제지는 다시 전체 문항으로 돌아왔습니다.";
+    }
+    banner(pass?"ok":"bad","<b>"+head+"</b>"+body+
+      (res.warning?("<br>⚠ "+esc(res.warning)):"")+
+      (w.length?retryBtnHtml(w.length):"<br>🎉 모든 문항을 맞혔습니다!")+
+      "<br>다른 레벨에 도전하려면 위 <b>[↔ 레벨 변경]</b> 버튼을 누르세요.");
+    p.questions.forEach(function(r){
+      var L=last[lv][r.qid];if(!L)return;
+      var ex=L.kept!=null?("<div style='margin-top:3px;'>레벨 점수에는 이전 최고점 "+L.kept+"점이 유지됩니다.</div>"):"";
+      fbFull(r.qid,ex);});
+    activeQs().forEach(function(q){[].slice.call(q.querySelectorAll("[data-role=blank]")).forEach(function(i){i.disabled=true;});});
+    if(window.BU)BU.lock(lv);submitted[lv]=true;dirty=false;btn.textContent="제출 완료";
+    if(isRetry){retryIds=null;document.querySelectorAll('.lvsec[data-lv="'+lv+'"] .q').forEach(function(q){q.style.display="";});$("tLv").textContent=lvName(lv)+" · 재도전 "+rn+"회 완료";}
+    showRetryBtn(w.length);
+  }).catch(function(e){
+    banner("bad","<b>채점 결과를 받지 못했습니다.</b>"+esc(e.message||"")+"<br>전송 자체는 되었을 수 있습니다. 입력한 답은 그대로 남아 있으니, 잠시 뒤 다시 제출하거나 선생님께 알려주세요.");
+    p.questions.forEach(function(r){setFb(r.qid,"wait","⏳ 채점 결과 없음","");});
+    btn.disabled=false;btn.textContent=isRetry?"✅ 재도전 다시 제출":"✅ 다시 제출";});}
+window.submitLevel=submitLevel;
+
+/* ---------- 시작 ---------- */
+document.addEventListener("input",function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute("data-role")==="blank"){markDirty();queueSave();}});
+window.addEventListener("pagehide",saveDraft);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveDraft();});
+pushGuard();
+initGate();
+})();
+</script>
+</body>
+</html>
